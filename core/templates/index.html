@@ -1443,446 +1443,560 @@
     </script>
 </section>
 
-            <!-- ============================================================
-                 3 Courses & Programs (matches navbar > Academics)
-            ============================================================ -->
-           <section id="academic" class="section-band section-band-alt">
-            
-<div class="container">
+         <!-- ============================================================
+     ACADEMIC — Glass Profile Cards (HOD visible)
+============================================================ -->
+<section id="academic" class="section-band section-band-alt">
 
+  <style>
+    /* ================================================================
+       GLASS PROFILE CARDS
+    ================================================================ */
+
+    .acad-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.75rem;
+      padding: 0 .25rem;
+    }
+    @media (max-width: 640px) {
+      .acad-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+    }
+
+    /* ============ CARD ============ */
+    .acad-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow:
+        0 1px 3px rgba(15, 23, 42, 0.04),
+        0 8px 24px -8px rgba(15, 23, 42, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition:
+        transform 0.45s cubic-bezier(.2, .8, .2, 1),
+        box-shadow 0.45s ease;
+      opacity: 0;
+      translate: 0 30px;
+      will-change: transform, translate;
+    }
+
+    .acad-card.in-view {
+      animation: acadEnter 0.75s cubic-bezier(.2, .8, .2, 1) forwards;
+      animation-delay: var(--delay, 0s);
+    }
+    @keyframes acadEnter {
+      from { opacity: 0; translate: 0 30px; }
+      to   { opacity: 1; translate: 0 0; }
+    }
+
+    /* Continuous subtle float */
+    .acad-card.in-view {
+      animation-name: acadEnter, acadFloat;
+      animation-duration: 0.75s, 7s;
+      animation-timing-function: cubic-bezier(.2, .8, .2, 1), ease-in-out;
+      animation-delay: var(--delay, 0s), calc(var(--delay, 0s) + 1s);
+      animation-iteration-count: 1, infinite;
+      animation-fill-mode: forwards, none;
+    }
+    @keyframes acadFloat {
+      0%, 100% { translate: 0 0; }
+      50%      { translate: 0 -5px; }
+    }
+    .acad-card.in-view:hover {
+      animation-play-state: running, paused;
+      transform: translateY(-6px);
+      box-shadow:
+        0 3px 8px rgba(15, 23, 42, 0.05),
+        0 24px 60px -14px rgba(139, 0, 0, 0.18),
+        0 0 0 1px rgba(139, 0, 0, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    /* Shine sweep */
+    .acad-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        100deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.5) 50%,
+        transparent 100%
+      );
+      transform: skewX(-20deg);
+      z-index: 3;
+      pointer-events: none;
+      transition: left 0s;
+    }
+    .acad-card:hover::before {
+      left: 130%;
+      transition: left 1s cubic-bezier(.3, .8, .3, 1);
+    }
+
+    /* ============ BANNER (dept image) ============ */
+    .acad-banner {
+      position: relative;
+      height: 138px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #e5e7eb, #f3f4f6);
+      flex-shrink: 0;
+    }
+    .acad-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.85) brightness(0.9);
+      transition: transform 0.9s cubic-bezier(.2, .8, .2, 1), filter 0.5s ease;
+    }
+    .acad-card:hover .acad-banner img {
+      transform: scale(1.08);
+      filter: saturate(1.05) brightness(1);
+    }
+    .acad-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(15, 23, 42, 0.15) 0%,
+        rgba(15, 23, 42, 0.05) 40%,
+        rgba(255, 255, 255, 0.15) 80%,
+        rgba(255, 255, 255, 0.5) 100%
+      );
+      pointer-events: none;
+    }
+    .acad-banner-fallback {
+      width: 100%; height: 100%;
+      display: grid; place-items: center;
+      color: rgba(15, 23, 42, 0.2);
+      font-size: 2.75rem;
+      background: linear-gradient(135deg, #e0e7ef, #cbd5e1);
+    }
+
+    /* Number & code badges on banner */
+    .acad-num {
+      position: absolute;
+      top: 0.85rem;
+      left: 1.15rem;
+      font-family: 'Times New Roman', Georgia, serif;
+      font-style: italic;
+      font-size: 1.55rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1;
+      z-index: 2;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      transition: transform 0.5s cubic-bezier(.2, .8, .2, 1), color 0.3s ease;
+    }
+    .acad-card:hover .acad-num {
+      transform: translateX(4px) scale(1.08);
+      color: #fbbf24;
+    }
+
+    .acad-code {
+      position: absolute;
+      top: 0.9rem;
+      right: 1rem;
+      font-family: ui-monospace, 'SF Mono', 'Courier New', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      padding: 0.32rem 0.65rem;
+      background: rgba(255, 255, 255, 0.88);
+      color: #0f172a;
+      border-radius: 5px;
+      font-weight: 700;
+      z-index: 2;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    /* ============ BODY ============ */
+    .acad-body {
+      position: relative;
+      padding: 0 1.5rem 1.5rem;
+      margin-top: -34px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      text-align: center;
+    }
+
+    /* --- Avatar (HOD photo) with animated ring --- */
+    .acad-avatar-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 0.95rem;
+    }
+    .acad-avatar-wrap::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 90px;
+      height: 90px;
+      margin: -45px 0 0 -45px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0%,
+        #8B0000 25%,
+        transparent 50%,
+        #003366 75%,
+        transparent 100%
+      );
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      animation: acadRingRotate 4s linear infinite;
+      filter: blur(3px);
+    }
+    .acad-card:hover .acad-avatar-wrap::before {
+      opacity: 0.75;
+    }
+    @keyframes acadRingRotate {
+      to { transform: rotate(360deg); }
+    }
+
+    .acad-avatar {
+      position: relative;
+      z-index: 1;
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #fff;
+      background: #f3f4f6;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+    }
+    .acad-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(.2, .8, .2, 1);
+    }
+    .acad-card:hover .acad-avatar img {
+      transform: scale(1.1);
+    }
+    .acad-avatar-fallback {
+      width: 100%; height: 100%;
+      display: grid; place-items: center;
+      color: #9ca3af;
+      font-size: 2rem;
+    }
+
+    /* --- Department name --- */
+    .acad-dept-name {
+      font-family: 'Times New Roman', Georgia, serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 0.7rem;
+      letter-spacing: -0.005em;
+      line-height: 1.3;
+      position: relative;
+      padding-bottom: 0.65rem;
+      transition: color 0.3s ease;
+    }
+    .acad-dept-name::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30px;
+      height: 1.5px;
+      background: #8B0000;
+      transition: width 0.45s cubic-bezier(.2, .8, .2, 1);
+    }
+    .acad-card:hover .acad-dept-name::after {
+      width: 64px;
+    }
+
+    /* --- HOD block --- */
+    .acad-hod-name {
+      font-family: 'Times New Roman', Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 400;
+      color: #0f172a;
+      margin: 0.15rem 0 0.2rem;
+      letter-spacing: -0.005em;
+      line-height: 1.3;
+    }
+    .acad-hod-role {
+      font-family: ui-monospace, 'SF Mono', 'Courier New', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #8B0000;
+      margin: 0 0 0.4rem;
+      font-weight: 600;
+    }
+    .acad-hod-meta {
+      font-family: 'Times New Roman', Georgia, serif;
+      font-style: italic;
+      font-size: 0.82rem;
+      color: #6b7280;
+      margin: 0 0 1rem;
+      line-height: 1.5;
+    }
+
+    /* --- Contact --- */
+    .acad-contact {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: auto;
+      padding-top: 0.25rem;
+      flex-wrap: wrap;
+    }
+    .acad-contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.52rem 0.95rem;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      border-radius: 40px;
+      color: #0f172a;
+      font-family: ui-monospace, 'SF Mono', 'Courier New', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.28s cubic-bezier(.2, .8, .2, 1);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .acad-contact-btn:hover {
+      background: #8B0000;
+      color: #fff;
+      border-color: #8B0000;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(139, 0, 0, 0.28);
+    }
+    .acad-contact-btn i {
+      font-size: 0.72rem;
+    }
+
+    /* --- Empty state --- */
+    .acad-hod-empty {
+      font-family: 'Times New Roman', Georgia, serif;
+      font-style: italic;
+      color: #9ca3af;
+      font-size: 0.88rem;
+      margin: 0.5rem 0 1rem;
+      padding: 0.75rem;
+      border: 1px dashed rgba(15, 23, 42, 0.15);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    /* --- Footer CTA --- */
+    .acad-cta-wrap {
+      text-align: center;
+      margin-top: 3rem;
+    }
+    .acad-cta-wrap a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.9rem 1.75rem;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(15, 23, 42, 0.18);
+      border-radius: 40px;
+      color: #0f172a;
+      font-family: ui-monospace, 'SF Mono', 'Courier New', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .acad-cta-wrap a:hover {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+      gap: 0.95rem;
+      box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.3);
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 640px) {
+      .acad-banner { height: 120px; }
+      .acad-avatar { width: 72px; height: 72px; }
+      .acad-avatar-wrap::before { width: 80px; height: 80px; margin: -40px 0 0 -40px; }
+      .acad-dept-name { font-size: 1.05rem; }
+      .acad-hod-name { font-size: 1rem; }
+      .acad-body { padding: 0 1.25rem 1.25rem; }
+    }
+  </style>
+
+  <div class="container">
+
+    <!-- Header -->
     <div class="section-center mb-5">
-        <h2 class="section-title"><span class="flag"></span>Courses & Programs</h2>
-        <p class="section-sub">AICTE-approved diploma programmes · Affiliated to RGPV Bhopal</p>
-        <div class="section-rule"></div>
+      <h2 class="section-title"><span class="flag"></span>Courses &amp; Programs</h2>
+      <p class="section-sub">AICTE-approved diploma programmes · Affiliated to RGPV Bhopal</p>
+      <div class="section-rule"></div>
     </div>
 
-    <div class="row g-4 justify-content-center">
-        <!-- DYNAMIC LOOP START -->
-        {% for dept in departments %}
-        {% with d_name=dept|stringformat:"s" %}
+    <!-- Cards Grid -->
+    <div class="acad-grid" id="acadGrid">
 
-        <div class="col-md-6 col-lg-3">
-            <div class="course-flip-card">
-                <div class="course-flip-inner">
+      {% for dept in departments %}
+      {% with d_name=dept|stringformat:"s" %}
+      <article class="acad-card">
 
-                    <!-- ================= FRONT SIDE ================= -->
-                    <div class="course-front">
-                        <div class="dept-head">
-                            <span class="fw-bold">{{ d_name|truncatechars:22 }}</span>
-                            <span class="code">
-                                {{ dept.code|default:"DEPT" }}
-                            </span>
-                        </div>
+        <!-- Banner with dept image -->
+        <div class="acad-banner">
+          {% if dept.image and dept.image.url %}
+            <img src="{{ dept.image.url }}" alt="{{ d_name }}" loading="lazy"
+                 onerror="this.onerror=null;this.parentNode.innerHTML='<div class=&quot;acad-banner-fallback&quot;><i class=&quot;bi bi-building&quot;></i></div>';">
+          {% elif dept.course_img and dept.course_img.url %}
+            <img src="{{ dept.course_img.url }}" alt="{{ d_name }}" loading="lazy"
+                 onerror="this.onerror=null;this.parentNode.innerHTML='<div class=&quot;acad-banner-fallback&quot;><i class=&quot;bi bi-building&quot;></i></div>';">
+          {% else %}
+            {% if "Computer" in d_name or "CSE" in d_name %}
+              <img src="{% static 'images/com.png' %}" alt="Computer Science" loading="lazy">
+            {% elif "Civil" in d_name or "CE" in d_name %}
+              <img src="{% static 'images/civil.png' %}" alt="Civil" loading="lazy">
+            {% elif "Mechanical" in d_name or "ME" in d_name %}
+              <img src="{% static 'images/me.jpg' %}" alt="Mechanical" loading="lazy">
+            {% elif "Electronics" in d_name or "Electrical" in d_name or "ET" in d_name or "TELECOMMUNICATION" in d_name %}
+              <img src="{% static 'images/EEE.jpg' %}" alt="Electronics" loading="lazy">
+            {% else %}
+              <div class="acad-banner-fallback"><i class="bi bi-building"></i></div>
+            {% endif %}
+          {% endif %}
 
-                        <div class="dept-img-wrapper">
-                            {# 1. Model image field #}
-                            {% if dept.image and dept.image.url %}
-                                <img src="{{ dept.image.url }}"
-                                     class="dept-img"
-                                     alt="{{ d_name }}"
-                                     loading="lazy"
-                                     onerror="this.onerror=null;this.src='{% static 'images/com.png' %}';">
-
-                            {# 2. Alternate model field #}
-                            {% elif dept.course_img and dept.course_img.url %}
-                                <img src="{{ dept.course_img.url }}"
-                                     class="dept-img"
-                                     alt="{{ d_name }}"
-                                     loading="lazy"
-                                     onerror="this.onerror=null;this.src='{% static 'images/com.png' %}';">
-
-                            {# 3. Static fallback based on name match #}
-                            {% else %}
-                                {% if "Computer" in d_name or "CSE" in d_name %}
-                                    <img src="{% static 'images/com.png' %}"
-                                         class="dept-img" alt="CSE" loading="lazy">
-
-                                {% elif "Civil" in d_name or "CE" in d_name %}
-                                    <img src="{% static 'images/civil.png' %}"
-                                         class="dept-img" alt="Civil" loading="lazy">
-
-                                {% elif "Mechanical" in d_name or "ME" in d_name %}
-                                    <img src="{% static 'images/me.jpg' %}"
-                                         class="dept-img" alt="Mechanical" loading="lazy">
-
-                                {% elif "Electronics" in d_name or "Electrical" in d_name or "ET" in d_name or "TELECOMMUNICATION" in d_name %}
-                                    <img src="{% static 'images/EEE.jpg' %}"
-                                         class="dept-img" alt="ECE" loading="lazy">
-
-                                {% else %}
-                                    <div class="fallback-img">
-                                        <i class="bi bi-building"></i>
-                                    </div>
-                                {% endif %}
-                            {% endif %}
-                        </div>
-
-                        <div class="course-front-footer">
-                            <span class="hover-text">
-                                <i class="bi bi-person-badge"></i> View HOD
-                            </span>
-                        </div>
-                    </div>
-
-                    <!-- ================= BACK SIDE ================= -->
-                    <div class="course-back">
-                        {% if dept.hod_users %}
-                        {% with hod=dept.hod_users.0 %}
-                        <div class="hod-id-card">
-                            <div class="id-card-header"></div>
-
-                            <div class="hod-photo-wrap">
-                                {% if hod.photo and hod.photo.url %}
-                                    <img src="{{ hod.photo.url }}" alt="{{ hod.get_full_name }}">
-                                {% else %}
-                                    <div class="hod-fallback-photo"><i class="bi bi-person"></i></div>
-                                {% endif %}
-                            </div>
-
-                            <h5 class="hod-name">{{ hod.get_full_name|default:hod.username }}</h5>
-                            <span class="hod-designation">Head of Department</span>
-
-                            <div class="hod-details">
-                                {% if hod.study %}
-                                <p title="{{ hod.study }}">
-                                    <i class="bi bi-mortarboard-fill"></i>
-                                    {{ hod.study|truncatechars:28 }}
-                                </p>
-                                {% endif %}
-                                <p>
-                                    <i class="bi bi-briefcase-fill"></i>
-                                    {{ hod.experience }} Yrs Experience
-                                </p>
-                            </div>
-
-                            <div class="hod-contact">
-                                {% if hod.phone %}
-                                <a href="tel:{{ hod.phone }}" title="Call">
-                                    <i class="bi bi-telephone-fill"></i>
-                                </a>
-                                {% endif %}
-                                {% if hod.email %}
-                                <a href="mailto:{{ hod.email }}" title="Email">
-                                    <i class="bi bi-envelope-fill"></i>
-                                </a>
-                                {% endif %}
-                            </div>
-                        </div>
-                        {% endwith %}
-                        {% else %}
-                        <div class="hod-id-card empty">
-                            <i class="bi bi-person-x display-4 text-muted"></i>
-                            <p class="mt-3 text-muted fw-bold">HOD Not Assigned</p>
-                        </div>
-                        {% endif %}
-                    </div>
-
-                </div>
-            </div>
+          <span class="acad-num">{{ forloop.counter|stringformat:"02d" }}</span>
+          <span class="acad-code">{{ dept.code|default:"DEPT" }}</span>
         </div>
 
-        {% endwith %}
-        {% endfor %}
-        <!-- DYNAMIC LOOP END -->
+        <!-- Body -->
+        <div class="acad-body">
+
+          <!-- Avatar (HOD photo) -->
+          <div class="acad-avatar-wrap">
+            <div class="acad-avatar">
+              {% if dept.hod_users %}
+                {% with hod=dept.hod_users.0 %}
+                  {% if hod.photo and hod.photo.url %}
+                    <img src="{{ hod.photo.url }}" alt="{{ hod.get_full_name }}" loading="lazy"
+                         onerror="this.onerror=null;this.parentNode.innerHTML='<div class=&quot;acad-avatar-fallback&quot;><i class=&quot;bi bi-person&quot;></i></div>';">
+                  {% else %}
+                    <div class="acad-avatar-fallback"><i class="bi bi-person"></i></div>
+                  {% endif %}
+                {% endwith %}
+              {% else %}
+                <div class="acad-avatar-fallback"><i class="bi bi-person"></i></div>
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- Department name -->
+          <h3 class="acad-dept-name">{{ d_name }}</h3>
+
+          <!-- HOD info -->
+          {% if dept.hod_users %}
+            {% with hod=dept.hod_users.0 %}
+            <h4 class="acad-hod-name">{{ hod.get_full_name|default:hod.username }}</h4>
+            <p class="acad-hod-role">Head of Department</p>
+            <p class="acad-hod-meta">
+              {% if hod.study %}{{ hod.study|truncatechars:30 }}{% if hod.experience %} · {% endif %}{% endif %}
+              {% if hod.experience %}{{ hod.experience }} yrs experience{% endif %}
+            </p>
+
+            <div class="acad-contact">
+              {% if hod.phone %}
+                <a href="tel:{{ hod.phone }}" class="acad-contact-btn" aria-label="Call HOD">
+                  <i class="bi bi-telephone-fill"></i>
+                  <span>Call</span>
+                </a>
+              {% endif %}
+              {% if hod.email %}
+                <a href="mailto:{{ hod.email }}" class="acad-contact-btn" aria-label="Email HOD">
+                  <i class="bi bi-envelope-fill"></i>
+                  <span>Email</span>
+                </a>
+              {% endif %}
+            </div>
+            {% endwith %}
+          {% else %}
+            <p class="acad-hod-empty">HOD not yet assigned</p>
+          {% endif %}
+
+        </div>
+      </article>
+      {% endwith %}
+      {% endfor %}
+
     </div>
 
-    <div class="text-center mt-5">
-        <a href="{% url 'academic' %}#Departments-tab-pane"
-           class="btn btn-outline-primary rounded-0 px-4"
-           style="border-color:var(--navy);color:var(--navy); font-weight:600;">
-            View Full Academic Information &rarr;
-        </a>
+    <!-- CTA -->
+    <div class="acad-cta-wrap">
+      <a href="{% url 'academic' %}#Departments-tab-pane">
+        View Full Academic Information
+        <span aria-hidden="true">→</span>
+      </a>
     </div>
 
-</div>
-        
-            <style>
-                /* ================================================================
-           COURSES & PROGRAMS - 3D FLIP CARD (DYNAMIC)
-           ================================================================ */
-                .course-flip-card {
-                    perspective: 1500px;
-                    height: 350px;
-                    cursor: pointer;
-                    z-index: 1;
-                    transition: z-index 0.3s;
-                }
-        
-                /* Desktop Hover Animation */
-                @media (hover: hover) and (pointer: fine) {
-                    .course-flip-card:hover {
-                        z-index: 10;
-                    }
-        
-                    .course-flip-card:hover .course-flip-inner {
-                        transform: rotateY(180deg);
-                    }
-        
-                    .course-flip-card:hover .course-front,
-                    .course-flip-card:hover .course-back {
-                        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
-                    }
-        
-                    .course-flip-card:hover .dept-img {
-                        transform: scale(1.45);
-                    }
-                }
-        
-                /* Mobile Tap Animation */
-                @media (hover: none) and (pointer: coarse) {
-                    .course-flip-card.flipped .course-flip-inner {
-                        transform: rotateY(180deg);
-                    }
-                }
-        
-                .course-flip-inner {
-                    position: relative;
-                    width: 100%;
-                    height: 100%;
-                    transition: transform 0.9s cubic-bezier(0.4, 0.2, 0.2, 1);
-                    transform-style: preserve-3d;
-                }
-        
-                .course-front,
-                .course-back {
-                    position: absolute;
-                    width: 100%;
-                    height: 100%;
-                    backface-visibility: hidden;
-                    -webkit-backface-visibility: hidden;
-                    border-radius: 8px;
-                    background: #fff;
-                    border: 1px solid var(--border);
-                    overflow: hidden;
-                    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-                    transition: box-shadow 0.3s ease;
-                }
-        
-                /* --- FRONT SIDE STYLES --- */
-                .course-front {
-                    display: flex;
-                    flex-direction: column;
-                }
-        
-                .course-front .dept-head {
-                    background: var(--navy);
-                    color: #fff;
-                    padding: 0.9rem 1rem;
-                    display: flex;
-                    justify-content: space-between;
-                    align-items: center;
-                    font-weight: 700;
-                    font-size: 0.95rem;
-                }
-        
-                .course-front .dept-head .code {
-                    background: var(--gold);
-                    color: var(--navy);
-                    padding: 0.15rem 0.5rem;
-                    border-radius: 4px;
-                    font-size: 0.7rem;
-                    letter-spacing: 1px;
-                    font-weight: 800;
-                }
-        
-                .dept-img-wrapper {
-                    flex: 1;
-                    overflow: hidden;
-                    background: #f8f9fa;
-                    position: relative;
-                }
-        
-                .dept-img {
-                    width: 100%;
-                    height: 100%;
-                    object-fit: cover;
-                    transition: transform 0.5s ease;
-                }
-        
-                .fallback-img {
-                    width: 100%;
-                    height: 100%;
-                    display: grid;
-                    place-items: center;
-                    font-size: 4rem;
-                    color: #cbd5e1;
-                }
-        
-                .course-front-footer {
-                    padding: 1rem;
-                    text-align: center;
-                    background: #fff;
-                    border-top: 1px solid var(--border);
-                }
-        
-                .hover-text {
-                    color: var(--maroon);
-                    font-weight: 700;
-                    font-size: 0.85rem;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    gap: 0.5rem;
-                    text-transform: uppercase;
-                    letter-spacing: 0.5px;
-                }
-        
-                /* --- BACK SIDE STYLES (HOD ID CARD) --- */
-                .course-back {
-                    transform: rotateY(180deg);
-                    background: linear-gradient(135deg, #fdfcf7 0%, #f4f1ea 100%);
-                    display: flex;
-                    justify-content: center;
-                    align-items: center;
-                    padding: 1rem;
-                }
-        
-                .hod-id-card {
-                    background: #fff;
-                    width: 100%;
-                    height: 100%;
-                    border-radius: 8px;
-                    border: 1px solid var(--border);
-                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-                    display: flex;
-                    flex-direction: column;
-                    align-items: center;
-                    padding: 1.5rem 1rem;
-                    position: relative;
-                    overflow: hidden;
-                }
-        
-                .id-card-header {
-                    position: absolute;
-                    top: 0;
-                    left: 0;
-                    right: 0;
-                    height: 6px;
-                    background: linear-gradient(90deg, var(--maroon), var(--navy));
-                }
-        
-                .hod-photo-wrap {
-                    width: 90px;
-                    height: 90px;
-                    border-radius: 50%;
-                    border: 3px solid var(--navy);
-                    padding: 3px;
-                    margin-bottom: 0.8rem;
-                    background: #fff;
-                    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-                }
-        
-                .hod-photo-wrap img {
-                    width: 100%;
-                    height: 100%;
-                    object-fit: cover;
-                    border-radius: 50%;
-                }
-        
-                .hod-fallback-photo {
-                    width: 100%;
-                    height: 100%;
-                    background: #e2e8f0;
-                    border-radius: 50%;
-                    display: grid;
-                    place-items: center;
-                    font-size: 2.5rem;
-                    color: #94a3b8;
-                }
-        
-                .hod-name {
-                    font-family: 'Times New Roman', Times, serif;
-                    font-weight: 700;
-                    color: var(--navy);
-                    font-size: 1.1rem;
-                    margin-bottom: 0.2rem;
-                    text-align: center;
-                    line-height: 1.2;
-                }
-        
-                .hod-designation {
-                    font-size: 0.7rem;
-                    text-transform: uppercase;
-                    letter-spacing: 1px;
-                    color: var(--maroon);
-                    font-weight: 700;
-                    margin-bottom: 0.8rem;
-                    background: #fff0f0;
-                    padding: 0.2rem 0.6rem;
-                    border-radius: 20px;
-                }
-        
-                .hod-details {
-                    width: 100%;
-                    font-size: 0.8rem;
-                    color: #555;
-                    text-align: center;
-                    margin-bottom: 0.8rem;
-                }
-        
-                .hod-details p {
-                    margin-bottom: 0.4rem;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    gap: 0.4rem;
-                }
-        
-                .hod-details i {
-                    color: var(--navy);
-                }
-        
-                .hod-contact {
-                    display: flex;
-                    gap: 1rem;
-                    margin-top: auto;
-                }
-        
-                .hod-contact a {
-                    width: 34px;
-                    height: 34px;
-                    display: grid;
-                    place-items: center;
-                    border-radius: 50%;
-                    background: var(--navy);
-                    color: #fff;
-                    text-decoration: none;
-                    font-size: 0.9rem;
-                    transition: all 0.2s;
-                }
-        
-                .hod-contact a:hover {
-                    background: var(--maroon);
-                    transform: translateY(-2px);
-                }
-        
-                .hod-id-card.empty {
-                    justify-content: center;
-                    text-align: center;
-                }
-            </style>
-        
-            <script>
-                document.addEventListener("DOMContentLoaded", function () {
-                    // Check if device supports touch (no hover)
-                    const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  </div>
 
-                    if (isTouch) {
-                        const flipCards = document.querySelectorAll('.course-flip-card');
-                        flipCards.forEach(card => {
-                            card.addEventListener('click', function (e) {
-                                // Agar user contact button par click kare toh flip na ho
-                                if (e.target.closest('a')) return;
+  <script>
+  (function () {
+    'use strict';
 
-                                // Toggle the flip class
-                                this.classList.toggle('flipped');
-                            });
-                        });
-                    }
-                });
-            </script>
-            <hr class="my-5" >
-        </section>
+    function initAcadCards() {
+      var cards = Array.from(document.querySelectorAll('#acadGrid .acad-card'));
+      if (!cards.length) return;
+
+      // Stagger delays
+      cards.forEach(function (card, i) {
+        card.style.setProperty('--delay', (i * 0.09) + 's');
+      });
+
+      // Reveal on scroll
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              e.target.classList.add('in-view');
+              obs.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        cards.forEach(function (c) { obs.observe(c); });
+      } else {
+        // Fallback for very old browsers
+        cards.forEach(function (c) { c.classList.add('in-view'); });
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initAcadCards);
+    } else {
+      initAcadCards();
+    }
+  })();
+  </script>
+</section>
 
             <!-- ============================================================
                  COLLEGE AT A GLANCE (Screenshot Inspired Design)
@@ -2232,6 +2346,7 @@
 
 /* Hover par card bada hoga */
 .campus-card:hover {
+    transition: all 1s ease;
     transform: scale(1.65); /* Hover par 15% bada hoga */
     z-index: 10; /* Taaki baaki cards ke upar dikhe */
 }
@@ -2463,48 +2578,774 @@
                  7. PLACEMENTS  (matches navbar > Placements)
             ============================================================ -->
             <section id="placements" class="section-band section-band-alt">
-                <div class="container">
+  <style>
+    /* ================================================================
+       HEADING + HERO STATS
+    ================================================================ */
+    .plc-head { text-align: center; margin: 2rem 0 1rem; }
+    .plc-head .plc-eyebrow {
+      display: inline-block; font-size: .72rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase; color: var(--maroon, #8B0000);
+      background: rgba(139, 0, 0, .08); padding: .35rem .9rem;
+      border-radius: 50px; margin-bottom: .75rem;
+    }
+    .plc-head h2 {
+      font-family: 'Times New Roman', serif; font-weight: 700;
+      color: var(--navy, #003366); margin: 0 0 .4rem; letter-spacing: .3px;
+    }
+    .plc-head p {
+      color: var(--muted, #6c757d); font-size: .92rem;
+      max-width: 580px; margin: 0 auto;
+    }
+    .plc-hero-stats {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: .75rem 1.5rem; margin: 1rem auto 2rem;
+      padding: .85rem 1.25rem; background: #fff;
+      border: 1px solid var(--border, #e5e5e5);
+      border-radius: 50px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .04);
+      max-width: fit-content;
+    }
+    .plc-hero-stats span {
+      font-size: .82rem; color: #6c757d;
+      display: inline-flex; align-items: baseline; gap: .35rem;
+      font-weight: 500;
+    }
+    .plc-hero-stats b {
+      font-family: 'Times New Roman', serif; font-size: 1.05rem;
+      color: var(--maroon, #8B0000); font-weight: 700;
+    }
+    .plc-hero-stats span:not(:last-child)::after {
+      content: ""; display: inline-block; width: 1px; height: 14px;
+      background: var(--border, #e5e5e5); margin-left: 1rem; vertical-align: middle;
+    }
+    @media (max-width: 640px) {
+      .plc-hero-stats { border-radius: 12px; }
+      .plc-hero-stats span:not(:last-child)::after { display: none; }
+    }
 
-                    <div class="section-center mb-4">
-                        <h2 class="section-title"><span class="flag"></span>Placements</h2>
-                        <p class="section-sub">Year-on-year placement performance — students placed &amp; package trends</p>
-                        <div class="section-rule"></div>
-                    </div>
+    /* ================================================================
+       GALLERY — featured + thumbs
+    ================================================================ */
+    .plc-gallery {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      grid-template-rows: 440px;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    @media (max-width: 991.98px) {
+      .plc-gallery {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+      }
+    }
 
-                    <div class="placement-strip">
-                       <div class="stat"><b>75%</b><span>Placement Rate</span></div>
-      <div class="stat"><b>8+</b><span>Recruiters</span></div>
-      <div class="stat"><b>1.7 LPA</b><span>Highest Package</span></div>
-      <div class="stat"><b>1.4 LPA</b><span>Average Package</span></div>
-                    </div>
+    /* ---------- FEATURED CARD ---------- */
+    .plc-featured-card {
+      position: relative;
+      background: #fff;
+      border: 1px solid var(--border, #e5e5e5);
+      border-radius: 14px;
+      padding: 1.15rem 1.25rem .85rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, .06);
+      display: flex; flex-direction: column;
+      overflow: hidden;
+      transition: border-color .25s ease, box-shadow .25s ease;
+    }
+    .plc-featured-card::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--maroon, #8B0000), var(--navy, #003366));
+    }
+    .plc-featured-card:hover { border-color: rgba(0, 51, 102, .3); }
 
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="chart-card">
-                                <div class="chart-title">Students Placed (Year-wise)</div>
-                                <div class="chart-wrapper"><canvas id="studentsChart"></canvas></div>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="chart-card">
-                                <div class="chart-title">Highest Package (LPA)</div>
-                                <div class="chart-wrapper"><canvas id="highestChart"></canvas></div>
-                            </div>
-                        </div>
-                        
-                    </div>
+    .plc-featured-header {
+      display: flex; align-items: center; gap: .85rem;
+      margin-bottom: .85rem; padding-bottom: .7rem;
+      border-bottom: 1px solid var(--border, #e5e5e5);
+      flex-shrink: 0;
+    }
+    .plc-featured-icon {
+      display: flex; align-items: center; justify-content: center;
+      width: 46px; height: 46px; border-radius: 12px;
+      background: rgba(0, 51, 102, .08); color: var(--navy, #003366);
+      font-size: 1.25rem; flex-shrink: 0;
+      transition: background .3s ease, color .3s ease;
+    }
+    .plc-featured-meta { flex: 1; min-width: 0; }
+    .plc-featured-meta h4 {
+      margin: 0; font-family: 'Times New Roman', serif;
+      font-size: 1.05rem; font-weight: 700;
+      color: var(--navy, #003366); letter-spacing: .3px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .plc-featured-value {
+      font-family: 'Times New Roman', serif;
+      font-size: 1.35rem; font-weight: 700;
+      color: var(--maroon, #8B0000); line-height: 1.1;
+      margin-top: .15rem;
+      display: flex; align-items: baseline; gap: .35rem;
+    }
+    .plc-featured-value small {
+      font-family: inherit; font-size: .68rem;
+      color: #6c757d; font-weight: 500;
+      text-transform: uppercase; letter-spacing: .5px;
+    }
+    .plc-expand-btn {
+      border: 1px solid var(--border, #e5e5e5); background: #fff;
+      color: #888; width: 34px; height: 34px; border-radius: 8px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: .9rem; cursor: pointer; transition: all .2s ease;
+      flex-shrink: 0;
+    }
+    .plc-expand-btn:hover {
+      color: var(--navy, #003366); border-color: var(--navy, #003366);
+      transform: scale(1.08);
+    }
 
-                        
+    .plc-featured-canvas {
+      position: relative; flex: 1; min-height: 0;
+    }
 
-                    <div class="text-center mt-4">
-                        <a href="{% url 'placements' %}#Statistics-tab-pane" class="btn btn-outline-primary rounded-0 px-4"
-                           style="border-color:var(--navy);color:var(--navy);">
-                            View Detailed Placement Statistics &rarr;
-                        </a>
-                    </div>
+    /* Progress bar */
+    .plc-progress {
+      height: 3px; background: rgba(0, 0, 0, .05);
+      border-radius: 2px; overflow: hidden; margin-top: .75rem;
+      flex-shrink: 0;
+    }
+    .plc-progress-fill {
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, var(--maroon, #8B0000), var(--navy, #003366));
+      transform-origin: left center;
+      animation: plcProgress 3s linear infinite;
+    }
+    @keyframes plcProgress {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+    .plc-gallery:hover .plc-progress-fill {
+      animation-play-state: paused;
+    }
 
-                </div>
-            </section>
+    /* ---------- THUMBS ---------- */
+    .plc-thumbs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 1rem;
+      height: 100%;
+    }
+    @media (max-width: 991.98px) {
+      .plc-thumbs {
+        grid-template-rows: auto auto;
+        height: auto;
+      }
+    }
+    @media (max-width: 575.98px) {
+      .plc-thumbs { gap: .65rem; }
+    }
+
+    .plc-thumb-card {
+      background: #fff;
+      border: 1px solid var(--border, #e5e5e5);
+      border-radius: 12px;
+      padding: .7rem .75rem .5rem;
+      display: flex; flex-direction: column;
+      cursor: pointer;
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+      overflow: hidden; outline: none;
+      min-height: 180px;
+    }
+    .plc-thumb-card:hover,
+    .plc-thumb-card:focus-visible {
+      border-color: var(--navy, #003366);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, .08);
+      transform: translateY(-3px);
+    }
+    .plc-thumb-card:focus-visible {
+      box-shadow: 0 0 0 3px rgba(0, 51, 102, .15);
+    }
+
+    .plc-thumb-header {
+      display: flex; align-items: center; gap: .4rem;
+      font-size: .7rem; font-weight: 700;
+      color: var(--navy, #003366);
+      text-transform: uppercase; letter-spacing: .4px;
+      margin-bottom: .45rem; padding-bottom: .4rem;
+      border-bottom: 1px solid var(--border, #e5e5e5);
+      flex-shrink: 0;
+    }
+    .plc-thumb-header i {
+      color: var(--maroon, #8B0000); font-size: .85rem;
+    }
+    .plc-thumb-header span {
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .plc-thumb-canvas-wrap {
+      position: relative; flex: 1; min-height: 0;
+    }
+
+    /* ================================================================
+       CTA
+    ================================================================ */
+    .plc-cta { text-align: center; margin-top: 2rem; }
+    .plc-cta .btn {
+      border: 2px solid var(--navy, #003366); color: var(--navy, #003366);
+      font-weight: 600; padding: .7rem 1.75rem;
+      border-radius: 50px !important; transition: all .2s ease;
+    }
+    .plc-cta .btn:hover {
+      background: var(--navy, #003366); color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 51, 102, .25);
+    }
+
+    /* ================================================================
+       MODAL
+    ================================================================ */
+    .plc-modal { position: fixed; inset: 0; z-index: 2000;
+      display: none; align-items: center; justify-content: center; padding: 1rem; }
+    .plc-modal.plc-modal-open { display: flex; }
+    .plc-modal-backdrop {
+      position: absolute; inset: 0; background: rgba(0, 0, 0, .58);
+      backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+      animation: plcFade .18s ease;
+    }
+    .plc-modal-dialog {
+      position: relative; background: #fff; border-radius: 12px;
+      width: min(1000px, 100%); max-height: 92vh;
+      display: flex; flex-direction: column;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+      animation: plcPop .2s ease; overflow: hidden;
+    }
+    @keyframes plcFade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes plcPop  { from { transform: scale(.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    .plc-modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 1.25rem; border-bottom: 1px solid var(--border, #e5e5e5);
+      flex-shrink: 0;
+    }
+    .plc-modal-title {
+      margin: 0; font-family: 'Times New Roman', serif;
+      font-size: 1.05rem; color: var(--navy, #003366);
+      font-weight: 700; letter-spacing: .3px;
+    }
+    .plc-modal-close {
+      border: none; background: transparent; font-size: 1.7rem; line-height: 1;
+      color: #888; cursor: pointer; padding: 0 .3rem;
+      transition: color .15s ease, transform .15s ease;
+    }
+    .plc-modal-close:hover { color: #000; transform: rotate(90deg); }
+
+    .plc-modal-body {
+      padding: 1.25rem; height: min(72vh, 580px);
+      position: relative; flex-shrink: 1; min-height: 0;
+    }
+    @media (max-width: 576px) {
+      .plc-modal-body { height: min(68vh, 440px); padding: .9rem; }
+      .plc-modal-title { font-size: .95rem; }
+    }
+    body.plc-modal-open-body { overflow: hidden; }
+
+    /* Mobile tweaks */
+    @media (max-width: 991.98px) {
+      .plc-featured-card { height: 340px; }
+      .plc-thumb-card { min-height: 170px; }
+    }
+    @media (max-width: 575.98px) {
+      .plc-featured-card { height: 300px; }
+      .plc-featured-meta h4 { font-size: .92rem; }
+      .plc-featured-value { font-size: 1.15rem; }
+      .plc-featured-icon { width: 38px; height: 38px; font-size: 1rem; }
+    }
+  </style>
+
+  <div class="container">
+
+    <!-- Heading -->
+    <div class="plc-head">
+    
+      <h2>Placement Analysis</h2>
+      <!-- <p>Year-wise trends — hover to pause, click any card to feature it.</p> -->
+    </div>
+
+  
+
+    <!-- ============================================================
+         GALLERY
+    ============================================================ -->
+    <div class="plc-gallery" id="plcGallery">
+
+      <!-- FEATURED -->
+      <div class="plc-featured-card" id="plcFeaturedCard">
+        <div class="plc-featured-header">
+          <div class="plc-featured-icon" id="plcFeaturedIcon">
+            <i class="bi bi-people"></i>
+          </div>
+          <div class="plc-featured-meta">
+            <h4 id="plcFeaturedTitle">Students Placed</h4>
+            <div class="plc-featured-value" id="plcFeaturedValue">— <small>Latest</small></div>
+          </div>
+          <button type="button" class="plc-expand-btn" id="plcExpandBtn" title="Expand chart">
+            <i class="bi bi-arrows-fullscreen"></i>
+          </button>
+        </div>
+        <div class="plc-featured-canvas">
+          <canvas id="plcFeaturedCanvas"></canvas>
+        </div>
+        <div class="plc-progress">
+          <div class="plc-progress-fill" id="plcProgressFill"></div>
+        </div>
+      </div>
+
+      <!-- THUMBS (4 slots) -->
+      <div class="plc-thumbs" id="plcThumbs">
+        <div class="plc-thumb-card" data-idx="0" role="button" tabindex="0">
+          <div class="plc-thumb-header">
+            <i class="bi bi-briefcase"></i><span>Total Offers</span>
+          </div>
+          <div class="plc-thumb-canvas-wrap"><canvas id="plcThumbCanvas0"></canvas></div>
+        </div>
+        <div class="plc-thumb-card" data-idx="1" role="button" tabindex="0">
+          <div class="plc-thumb-header">
+            <i class="bi bi-trophy"></i><span>Highest</span>
+          </div>
+          <div class="plc-thumb-canvas-wrap"><canvas id="plcThumbCanvas1"></canvas></div>
+        </div>
+        <div class="plc-thumb-card" data-idx="2" role="button" tabindex="0">
+          <div class="plc-thumb-header">
+            <i class="bi bi-graph-up"></i><span>Average</span>
+          </div>
+          <div class="plc-thumb-canvas-wrap"><canvas id="plcThumbCanvas2"></canvas></div>
+        </div>
+        <div class="plc-thumb-card" data-idx="3" role="button" tabindex="0">
+          <div class="plc-thumb-header">
+            <i class="bi bi-bar-chart-line"></i><span>Median</span>
+          </div>
+          <div class="plc-thumb-canvas-wrap"><canvas id="plcThumbCanvas3"></canvas></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CTA -->
+    <div class="plc-cta">
+      <a href="{% url 'placements' %}#Statistics-tab-pane" class="btn">
+        View Detailed Placement Statistics <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL
+  ============================================================ -->
+  <div id="plcChartModal" class="plc-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="plc-modal-backdrop" data-plc-close></div>
+    <div class="plc-modal-dialog" role="document">
+      <div class="plc-modal-header">
+        <h5 class="plc-modal-title" id="plcChartModalTitle">Chart</h5>
+        <button type="button" class="plc-modal-close" data-plc-close aria-label="Close">&times;</button>
+      </div>
+      <div class="plc-modal-body">
+        <canvas id="plcModalCanvas"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       DATA (rendered from Django loop → JSON)
+  ============================================================ -->
+  <script type="application/json" id="plcData">
+  [
+    {% for batch in all_batches %}
+    {
+      "year": "{{ batch.year|escapejs }}",
+      "students": {{ batch.total_students_placed|default:"0" }},
+      "offers": {{ batch.total_offers|default:"0" }},
+      "highest": {{ batch.max_highest_package|default:"0" }},
+      "avg": {{ batch.avg_package|default:"0" }},
+      "median": {{ batch.median_package|default:"0" }}
+    }{% if not forloop.last %},{% endif %}
+    {% endfor %}
+  ]
+  </script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+
+    function boot() {
+      if (typeof Chart === 'undefined') {
+        console.error("Chart.js load nahi hui.");
+        return;
+      }
+
+      /* ============================================================
+         STEP 1 — Read DATA from Django loop
+      ============================================================ */
+      let DATA = [];
+      try {
+        DATA = JSON.parse(document.getElementById('plcData').textContent);
+      } catch (e) {
+        console.error("Data parse error", e);
+        return;
+      }
+      if (!Array.isArray(DATA) || DATA.length === 0) return;
+
+      const YEARS = DATA.map(d => d.year);
+
+      /* ============================================================
+         STEP 2 — Metric configs (5 different chart types)
+      ============================================================ */
+      const ORDER = ['students', 'offers', 'highest', 'avg', 'median'];
+
+      const METRIC = {
+        students: {
+          label: 'Students Placed',
+          title: 'Students Placed (Year-wise)',
+          icon: 'bi-people',
+          short: 'Students',
+          type: 'bar',
+          color: 'rgba(0, 51, 153, 1)',
+          gradient: ['rgba(0, 51, 153, .9)', 'rgba(0, 51, 153, .35)'],
+          fmt: v => v + ''
+        },
+        offers: {
+          label: 'Total Offers',
+          title: 'Total Offers (Year-wise)',
+          icon: 'bi-briefcase',
+          short: 'Offers',
+          type: 'bar-h',
+          color: 'rgba(139, 0, 0, .85)',
+          fmt: v => v + ''
+        },
+        highest: {
+          label: 'Highest Package',
+          title: 'Highest Package Trend',
+          icon: 'bi-trophy',
+          short: 'Highest',
+          type: 'line',
+          color: '#8B0000',
+          fill: 'rgba(139, 0, 0, .1)',
+          fmt: v => '₹' + v + ' LPA'
+        },
+        avg: {
+          label: 'Average Package',
+          title: 'Average Package Trend',
+          icon: 'bi-graph-up',
+          short: 'Average',
+          type: 'area',
+          color: '#0d6efd',
+          fill: 'rgba(13, 110, 253, .18)',
+          fmt: v => '₹' + v + ' LPA'
+        },
+        median: {
+          label: 'Median Package',
+          title: 'Median Package Trend',
+          icon: 'bi-bar-chart-line',
+          short: 'Median',
+          type: 'radar',
+          color: '#198754',
+          fill: 'rgba(25, 135, 84, .22)',
+          fmt: v => '₹' + v + ' LPA'
+        }
+      };
+
+      /* ============================================================
+         STEP 3 — Build config for a given metric
+      ============================================================ */
+      function buildConfig(metric, isThumb) {
+        const cfg = METRIC[metric];
+        const values = DATA.map(d => parseFloat(d[metric]) || 0);
+        const labels = YEARS;
+
+        const baseOptions = {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: isThumb ? false : { duration: 700, easing: 'easeOutQuart' },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: 'rgba(0, 51, 102, .95)',
+              titleColor: '#fff',
+              bodyColor: '#e9ecef',
+              padding: 10,
+              cornerRadius: 6,
+              displayColors: false,
+              callbacks: {
+                label: c => ' ' + cfg.label + ': ' + cfg.fmt(c.raw)
+              }
+            }
+          }
+        };
+
+        /* --- BAR (vertical) --- */
+        if (cfg.type === 'bar') {
+          baseOptions.scales = {
+            x: { grid: { display: false }, ticks: { color: '#6c757d', font: { size: isThumb ? 9 : 11 } } },
+            y: { display: !isThumb, beginAtZero: true, grid: { color: '#f0f0f0' }, ticks: { color: '#6c757d', font: { size: isThumb ? 9 : 11 } } }
+          };
+          return {
+            type: 'bar',
+            data: {
+              labels,
+              datasets: [{
+                data: values,
+                backgroundColor: ctx => {
+                  const chart = ctx.chart, area = chart.chartArea;
+                  if (!area) return cfg.gradient[0];
+                  const g = chart.ctx.createLinearGradient(0, area.top, 0, area.bottom);
+                  g.addColorStop(0, cfg.gradient[0]);
+                  g.addColorStop(1, cfg.gradient[1]);
+                  return g;
+                },
+                borderColor: cfg.color,
+                borderWidth: 1, borderRadius: 6,
+                maxBarThickness: isThumb ? 20 : 46
+              }]
+            },
+            options: baseOptions
+          };
+        }
+
+        /* --- BAR (horizontal) --- */
+        if (cfg.type === 'bar-h') {
+          baseOptions.indexAxis = 'y';
+          baseOptions.scales = {
+            x: { display: !isThumb, beginAtZero: true, grid: { color: '#f0f0f0' }, ticks: { color: '#6c757d', font: { size: isThumb ? 9 : 11 } } },
+            y: { grid: { display: false }, ticks: { color: '#6c757d', font: { size: isThumb ? 9 : 11 } } }
+          };
+          return {
+            type: 'bar',
+            data: {
+              labels,
+              datasets: [{
+                data: values,
+                backgroundColor: cfg.color,
+                borderRadius: 6,
+                maxBarThickness: isThumb ? 14 : 26
+              }]
+            },
+            options: baseOptions
+          };
+        }
+
+        /* --- LINE / AREA --- */
+        if (cfg.type === 'line' || cfg.type === 'area') {
+          baseOptions.scales = {
+            x: { grid: { display: false }, ticks: { color: '#6c757d', font: { size: isThumb ? 9 : 11 } } },
+            y: { display: !isThumb, beginAtZero: true, grid: { color: '#f0f0f0' }, ticks: { color: '#6c757d', font: { size: isThumb ? 9 : 11 } } }
+          };
+          return {
+            type: 'line',
+            data: {
+              labels,
+              datasets: [{
+                data: values,
+                borderColor: cfg.color,
+                backgroundColor: cfg.fill || 'transparent',
+                borderWidth: 2.5,
+                pointBackgroundColor: '#fff',
+                pointBorderColor: cfg.color,
+                pointBorderWidth: 2,
+                pointRadius: isThumb ? 3 : 4,
+                pointHoverRadius: 6,
+                fill: cfg.type === 'area',
+                tension: cfg.type === 'area' ? 0.4 : 0.2
+              }]
+            },
+            options: baseOptions
+          };
+        }
+
+        /* --- RADAR --- */
+        if (cfg.type === 'radar') {
+          baseOptions.scales = {
+            r: {
+              beginAtZero: true,
+              grid: { color: '#e5e5e5' },
+              angleLines: { color: '#e5e5e5' },
+              ticks: { display: false },
+              pointLabels: { color: '#6c757d', font: { size: isThumb ? 8 : 11 } }
+            }
+          };
+          return {
+            type: 'radar',
+            data: {
+              labels,
+              datasets: [{
+                data: values,
+                borderColor: cfg.color,
+                backgroundColor: cfg.fill,
+                borderWidth: 2,
+                pointBackgroundColor: cfg.color,
+                pointRadius: isThumb ? 2 : 3,
+                pointHoverRadius: 5
+              }]
+            },
+            options: baseOptions
+          };
+        }
+
+        return null;
+      }
+
+      /* ============================================================
+         STEP 4 — Refs
+      ============================================================ */
+      const featuredCard  = document.getElementById('plcFeaturedCard');
+      const featuredIcon  = document.getElementById('plcFeaturedIcon');
+      const featuredTitle = document.getElementById('plcFeaturedTitle');
+      const featuredValue = document.getElementById('plcFeaturedValue');
+      const progressFill  = document.getElementById('plcProgressFill');
+      const thumbCards    = document.querySelectorAll('.plc-thumb-card');
+
+      let currentFeatured = 0;
+      let allCharts = [];
+
+      /* ============================================================
+         STEP 5 — Render all (featured + 4 thumbs)
+      ============================================================ */
+      function renderAll() {
+        // Destroy previous
+        allCharts.forEach(c => c && c.destroy());
+        allCharts = [];
+
+        const featuredMetric = ORDER[currentFeatured];
+        const thumbMetrics   = ORDER.filter((_, i) => i !== currentFeatured);
+
+        /* Featured */
+        const cfg = METRIC[featuredMetric];
+        featuredIcon.innerHTML = '<i class="bi ' + cfg.icon + '"></i>';
+        featuredTitle.textContent = cfg.title;
+        const latest = parseFloat(DATA[DATA.length - 1][featuredMetric]) || 0;
+        featuredValue.innerHTML = cfg.fmt(latest) + ' <small>Latest</small>';
+
+        const featuredCanvas = document.getElementById('plcFeaturedCanvas');
+        const fc = buildConfig(featuredMetric, false);
+        if (fc) allCharts.push(new Chart(featuredCanvas, fc));
+
+        /* Thumbs */
+        thumbCards.forEach((card, i) => {
+          const metric = thumbMetrics[i];
+          if (!metric) return;
+          const m = METRIC[metric];
+
+          card.dataset.metric = metric;
+          card.querySelector('.plc-thumb-header i').className = 'bi ' + m.icon;
+          card.querySelector('.plc-thumb-header span').textContent = m.short;
+
+          const cvs = document.getElementById('plcThumbCanvas' + i);
+          const tc = buildConfig(metric, true);
+          if (tc) allCharts.push(new Chart(cvs, tc));
+        });
+      }
+
+      /* ============================================================
+         STEP 6 — Rotate & progress
+      ============================================================ */
+      function setFeatured(idx) {
+        currentFeatured = ((idx % ORDER.length) + ORDER.length) % ORDER.length;
+        renderAll();
+      }
+      function nextFeatured() { setFeatured(currentFeatured + 1); }
+      function restartProgress() {
+        progressFill.style.animation = 'none';
+        void progressFill.offsetWidth;
+        progressFill.style.animation = '';
+      }
+
+      /* Progress animation ke har loop par automatic next */
+      progressFill.addEventListener('animationiteration', function () {
+        nextFeatured();
+        restartProgress();
+      });
+
+      /* ============================================================
+         STEP 7 — Thumb click → become featured
+      ============================================================ */
+      thumbCards.forEach(card => {
+        const activate = () => {
+          const metric = card.dataset.metric;
+          const idx = ORDER.indexOf(metric);
+          if (idx >= 0 && idx !== currentFeatured) {
+            setFeatured(idx);
+            restartProgress();
+          }
+        };
+        card.addEventListener('click', activate);
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
+        });
+      });
+
+      /* ============================================================
+         STEP 8 — Expand → modal
+      ============================================================ */
+      const modal       = document.getElementById('plcChartModal');
+      const modalTitle  = document.getElementById('plcChartModalTitle');
+      const modalCanvas = document.getElementById('plcModalCanvas');
+      const expandBtn   = document.getElementById('plcExpandBtn');
+      let modalChart    = null;
+
+      function openModal() {
+        const metric = ORDER[currentFeatured];
+        const cfg = buildConfig(metric, false);
+        if (!cfg) return;
+        cfg.options.animation = { duration: 500 };
+        modalTitle.textContent = METRIC[metric].title;
+        modal.classList.add('plc-modal-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('plc-modal-open-body');
+        if (modalChart) { modalChart.destroy(); modalChart = null; }
+        requestAnimationFrame(() => {
+          modalChart = new Chart(modalCanvas, cfg);
+        });
+      }
+      function closeModal() {
+        modal.classList.remove('plc-modal-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('plc-modal-open-body');
+        if (modalChart) { modalChart.destroy(); modalChart = null; }
+      }
+      expandBtn.addEventListener('click', openModal);
+      modal.querySelectorAll('[data-plc-close]').forEach(el => el.addEventListener('click', closeModal));
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && modal.classList.contains('plc-modal-open')) closeModal();
+      });
+
+      /* ============================================================
+         STEP 9 — Initial render + resize
+      ============================================================ */
+      renderAll();
+      restartProgress();
+
+      const resizeAll = () => {
+        allCharts.forEach(c => c && c.resize());
+        if (modalChart) modalChart.resize();
+      };
+      document.querySelectorAll('[aria-controls="Statistics-tab-pane"], #Statistics-tab, #Statistics-tab-pane')
+        .forEach(t => t.addEventListener('shown.bs.tab', resizeAll));
+
+      const wrap = document.getElementById('placements');
+      if (wrap && 'ResizeObserver' in window) {
+        new ResizeObserver(() => {
+          if (wrap.offsetParent !== null) resizeAll();
+        }).observe(wrap);
+      }
+    }
+
+    if (typeof Chart === 'undefined') {
+      window.addEventListener('load', boot, { once: true });
+    } else {
+      boot();
+    }
+  });
+  </script>
+</section>
 
 
 
@@ -2728,54 +3569,7 @@
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-    <!-- PLACEMENT CHARTS -->
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        const years = [], studentsPlaced = [], highestPkg = [], avgPkg = [], medianPkg = [];
-
-        {% for batch in all_batches %}
-        years.push("{{ batch.year }}");
-        studentsPlaced.push(parseFloat("{{ batch.total_students_placed|default:0 }}"));
-        highestPkg.push(parseFloat("{{ batch.max_highest_package|default:0 }}"));
-        avgPkg.push(parseFloat("{{ batch.avg_package|default:0 }}"));
-        
-        {% endfor %}
-
-        if (years.length === 0) return;
-
-        const commonOptions = {
-          responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: { x: { grid: { display: false } },
-                    y: { beginAtZero: true, grid: { color: '#f0f0f0' } } }
-        };
-        const chartInstances = [];
-
-        chartInstances.push(new Chart(document.getElementById('studentsChart'), {
-          type: 'bar',
-          data: { labels: years, datasets: [{ label: 'Students Placed', data: studentsPlaced,
-            backgroundColor: 'rgba(0,51,153,0.75)', borderColor: 'rgba(0,51,153,1)',
-            borderWidth: 1, borderRadius: 4 }] },
-          options: commonOptions
-        }));
-
-        function lineChart(id, label, data, color, bg) {
-          chartInstances.push(new Chart(document.getElementById(id), {
-            type: 'line',
-            data: { labels: years, datasets: [{ label, data, borderColor: color,
-              backgroundColor: bg, borderWidth: 2.5, pointBackgroundColor: color,
-              pointRadius: 4, fill: true, tension: 0.3 }] },
-            options: commonOptions
-          }));
-        }
-        lineChart('highestChart', 'Highest (LPA)', highestPkg, '#8B0000', 'rgba(139,0,0,0.15)');
      
-
-        const tabTrigger = document.querySelector('[aria-controls="Statistics-tab-pane"], #Statistics-tab');
-        if (tabTrigger) tabTrigger.addEventListener('shown.bs.tab', () =>
-          chartInstances.forEach(c => c.resize()));
-      });
-    </script>
 
     <!-- NETWORK CANVAS ANIMATION -->
     <script>

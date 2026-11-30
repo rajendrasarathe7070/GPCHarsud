@@ -9,14 +9,14 @@
     font-family: 'Times New Roman', Times, Georgia, serif;
 }
 
-/* ── FAB (small floating button → pill on hover) ── */
+/* ── FAB ── */
 .cb-fab {
     position: fixed;
-    bottom: 32px;                          /* ⬆️ थोड़ा ऊपर किया */
+    bottom: 32px;
     right: 24px;
     width: 64px;
     height: 64px;
-    border-radius: 50px;                    /* pill ready */
+    border-radius: 50px;
     border: none;
     background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
     color: white;
@@ -30,69 +30,43 @@
     z-index: 9999998;
     overflow: hidden;
     animation: cb-pulse 2.2s infinite;
-    /* ⬇️ width + radius animate होकर pill बनेगी */
     transition: width 0.42s cubic-bezier(.34,1.56,.64,1),
-                transform 0.2s,
-                box-shadow 0.2s,
-                opacity 0.25s;
+                transform 0.2s, box-shadow 0.2s, opacity 0.25s;
     white-space: nowrap;
     will-change: width;
 }
 .cb-fab:hover {
-    /* ⬇️ horizontal reserve: 64px → 240px pill */
     width: 240px;
     box-shadow: 0 8px 28px rgba(30, 58, 138, 0.6);
     animation: none;
 }
-.cb-fab:active {
-    transform: scale(0.98);
-}
+.cb-fab:active { transform: scale(0.98); }
 .cb-fab.cb-hidden {
-    width: 64px;                           /* reset अगर hovered था */
+    width: 64px;
     transform: scale(0) rotate(-90deg);
     opacity: 0;
     pointer-events: none;
     animation: none;
 }
 
-/* ── Logo (fixed circle, pill में left side) ── */
 .cb-fab-logo {
-    width: 40px;
-    height: 40px;
-    min-width: 40px;
-    min-height: 40px;
-    border-radius: 50%;
-    object-fit: cover;
-    padding: 2px;
-    background: #fff;
-    flex-shrink: 0;
+    width: 40px; height: 40px; min-width: 40px; min-height: 40px;
+    border-radius: 50%; object-fit: cover;
+    padding: 2px; background: #fff; flex-shrink: 0;
 }
 .cb-fab-fallback {
-    display: none;
-    width: 34px;
-    height: 34px;
-    min-width: 34px;
-    flex-shrink: 0;
+    display: none; width: 34px; height: 34px;
+    min-width: 34px; flex-shrink: 0;
 }
 .cb-fab-nologo .cb-fab-fallback { display: block; }
 
-/* ── Pill text (hover पर दिखेगा) ── */
 .cb-fab-text {
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: .3px;
-    color: #fff;
-    opacity: 0;
-    transform: translateX(-8px);
-    transition: opacity 0.25s 0.1s ease,
-                transform 0.3s 0.1s ease;
-    pointer-events: none;
-    text-shadow: 0 1px 2px rgba(0,0,0,.15);
+    font-size: 14px; font-weight: 700; letter-spacing: .3px;
+    color: #fff; opacity: 0; transform: translateX(-8px);
+    transition: opacity 0.25s 0.1s ease, transform 0.3s 0.1s ease;
+    pointer-events: none; text-shadow: 0 1px 2px rgba(0,0,0,.15);
 }
-.cb-fab:hover .cb-fab-text {
-    opacity: 1;
-    transform: translateX(0);
-}
+.cb-fab:hover .cb-fab-text { opacity: 1; transform: translateX(0); }
 
 @keyframes cb-pulse {
     0%   { box-shadow: 0 6px 24px rgba(30,58,138,.45), 0 0 0 0 rgba(59,130,246,.55); }
@@ -100,7 +74,7 @@
     100% { box-shadow: 0 6px 24px rgba(30,58,138,.45), 0 0 0 0 rgba(59,130,246,0); }
 }
 
-/* ── Chat window (slides up from bottom) ── */
+/* ── Chat window (desktop) ── */
 .cb-window {
     position: fixed;
     bottom: 100px;
@@ -111,92 +85,58 @@
     max-height: calc(100vh - 130px);
     background: #fff;
     border-radius: 18px;
-    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28),
-                0 0 0 1px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(0, 0, 0, 0.05);
     display: flex;
     flex-direction: column;
     overflow: hidden;
     z-index: 9999999;
-    /* ⬇️ hidden below viewport */
     opacity: 0;
     transform: translateY(100%);
     pointer-events: none;
-    transition: transform 0.48s cubic-bezier(.22,1.2,.36,1),
-                opacity 0.3s ease;
+    transition: transform 0.48s cubic-bezier(.22,1.2,.36,1), opacity 0.3s ease;
     will-change: transform, opacity;
 }
 .cb-window.cb-open {
-    /* ⬇️ slide up from bottom → top */
     transform: translateY(0);
     opacity: 1;
     pointer-events: auto;
 }
 
-/* ── Header (draggable) ── */
+/* ── Header ── */
 .cb-header {
     background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
-    color: #fff;
-    padding: 12px 14px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    cursor: grab;
-    user-select: none;
-    touch-action: none;
+    color: #fff; padding: 12px 14px;
+    display: flex; align-items: center; gap: 12px;
+    cursor: grab; user-select: none; touch-action: none;
     flex-shrink: 0;
 }
 .cb-header:active { cursor: grabbing; }
 .cb-header-logo {
-    width: 42px; height: 42px;
-    border-radius: 50%;
-    background: #fff;
-    padding: 3px;
-    object-fit: cover;
-    flex-shrink: 0;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    width: 42px; height: 42px; border-radius: 50%;
+    background: #fff; padding: 3px; object-fit: cover;
+    flex-shrink: 0; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
 }
 .cb-header-text { flex: 1; min-width: 0; overflow: hidden; }
 .cb-title {
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: .2px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-size: 17px; font-weight: 700; letter-spacing: .2px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .cb-subtitle {
-    font-size: 11.5px;
-    opacity: .9;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    margin-top: 2px;
+    font-size: 11.5px; opacity: .9; display: flex;
+    align-items: center; gap: 5px; margin-top: 2px;
 }
 .cb-subtitle::before {
-    content: '';
-    width: 8px; height: 8px;
-    background: #4ade80;
-    border-radius: 50%;
-    box-shadow: 0 0 0 2px rgba(74,222,128,.35);
+    content: ''; width: 8px; height: 8px; background: #4ade80;
+    border-radius: 50%; box-shadow: 0 0 0 2px rgba(74,222,128,.35);
     animation: cb-blink 2s infinite;
 }
-@keyframes cb-blink {
-    0%,100% { opacity: 1; }
-    50%     { opacity: .4; }
-}
+@keyframes cb-blink { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
+
 .cb-header-btn {
-    background: rgba(255,255,255,.18);
-    border: none;
-    color: #fff;
-    width: 32px; height: 32px;
-    border-radius: 10px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    line-height: 1;
-    padding: 0;
+    background: rgba(255,255,255,.18); border: none; color: #fff;
+    width: 32px; height: 32px; border-radius: 10px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; line-height: 1; padding: 0;
     transition: background .2s, transform .15s;
 }
 .cb-header-btn:hover { background: rgba(255,255,255,.3); transform: scale(1.08); }
@@ -211,64 +151,45 @@
     flex-direction: column;
     gap: 10px;
     position: relative;
+    /* ✅ NEW: prevent background scroll chaining, smooth iOS scroll, allow flex shrink */
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    min-height: 0;
 }
 .cb-watermark {
-    position: absolute;
-    inset: 0;
+    position: absolute; inset: 0;
     background-image: url("{% static 'logo/gpch.ico' %}");
-    background-size: 220px;
-    background-position: center;
-    background-repeat: no-repeat;
-    opacity: 0.04;
-    pointer-events: none;
-    z-index: 0;
+    background-size: 220px; background-position: center;
+    background-repeat: no-repeat; opacity: 0.04;
+    pointer-events: none; z-index: 0;
 }
 .cb-messages > *:not(.cb-watermark) { position: relative; z-index: 1; }
 .cb-messages::-webkit-scrollbar { width: 6px; }
-.cb-messages::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
-    border-radius: 3px;
-}
+.cb-messages::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
 .cb-messages::-webkit-scrollbar-track { background: transparent; }
 
 /* Welcome card */
 .cb-welcome {
-    text-align: center;
-    padding: 22px 14px;
-    background: #fff;
-    border-radius: 12px;
-    border: 1px solid #e2e8f0;
+    text-align: center; padding: 22px 14px; background: #fff;
+    border-radius: 12px; border: 1px solid #e2e8f0;
     box-shadow: 0 1px 3px rgba(0,0,0,.04);
 }
 .cb-welcome-logo {
-    width: 64px; height: 64px;
-    border-radius: 50%;
-    background: #fff;
-    padding: 4px;
-    box-shadow: 0 4px 14px rgba(30,58,138,.18);
-    margin-bottom: 12px;
+    width: 64px; height: 64px; border-radius: 50%;
+    background: #fff; padding: 4px;
+    box-shadow: 0 4px 14px rgba(30,58,138,.18); margin-bottom: 12px;
 }
 .cb-welcome-title {
-    font-size: 16px;
-    font-weight: 700;
-    color: #1e3a8a;
-    margin-bottom: 6px;
+    font-size: 16px; font-weight: 700;
+    color: #1e3a8a; margin-bottom: 6px;
 }
-.cb-welcome-text {
-    font-size: 13px;
-    color: #64748b;
-    line-height: 1.55;
-}
+.cb-welcome-text { font-size: 13px; color: #64748b; line-height: 1.55; }
 
-/* Message bubbles */
+/* Bubbles */
 .cb-msg {
-    max-width: 84%;
-    padding: 10px 14px;
-    border-radius: 14px;
-    font-size: 14px;
-    line-height: 1.5;
-    word-wrap: break-word;
-    white-space: pre-wrap;
+    max-width: 84%; padding: 10px 14px; border-radius: 14px;
+    font-size: 14px; line-height: 1.5;
+    word-wrap: break-word; white-space: pre-wrap;
     animation: cb-fadein .32s ease;
 }
 @keyframes cb-fadein {
@@ -278,48 +199,34 @@
 .cb-msg.cb-user {
     align-self: flex-end;
     background: linear-gradient(135deg, #dc2626, #ef4444);
-    color: #fff;
-    border-bottom-right-radius: 4px;
+    color: #fff; border-bottom-right-radius: 4px;
     box-shadow: 0 2px 8px rgba(220,38,38,.25);
 }
 .cb-msg.cb-bot {
-    align-self: flex-start;
-    background: #fff;
-    color: #1f2937;
-    border: 1px solid #e2e8f0;
-    border-bottom-left-radius: 4px;
+    align-self: flex-start; background: #fff; color: #1f2937;
+    border: 1px solid #e2e8f0; border-bottom-left-radius: 4px;
     box-shadow: 0 1px 3px rgba(0,0,0,.05);
 }
 .cb-msg-meta {
-    font-size: 10px;
-    opacity: .6;
-    margin-top: 5px;
-    display: block;
-    font-style: italic;
+    font-size: 10px; opacity: .6; margin-top: 5px;
+    display: block; font-style: italic;
 }
 
-/* Typing indicator — red/blue/black/white dots */
+/* Typing indicator */
 .cb-typing {
-    padding: 8px 16px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: #f8fafc;
-    border-top: 1px solid #e2e8f0;
-    font-size: 12px;
-    color: #64748b;
-    font-style: italic;
+    padding: 8px 16px; display: flex; align-items: center; gap: 10px;
+    background: #f8fafc; border-top: 1px solid #e2e8f0;
+    font-size: 12px; color: #64748b; font-style: italic;
     flex-shrink: 0;
 }
 .cb-dots { display: flex; gap: 5px; }
 .cb-dot {
-    width: 9px; height: 9px;
-    border-radius: 50%;
+    width: 9px; height: 9px; border-radius: 50%;
     animation: cb-bounce 1.3s infinite ease-in-out;
 }
-.cb-dot-red   { background: #dc2626; animation-delay: 0s;    }
-.cb-dot-blue  { background: #1e3a8a; animation-delay: .16s;  }
-.cb-dot-black { background: #111827; animation-delay: .32s;  }
+.cb-dot-red   { background: #dc2626; animation-delay: 0s; }
+.cb-dot-blue  { background: #1e3a8a; animation-delay: .16s; }
+.cb-dot-black { background: #111827; animation-delay: .32s; }
 .cb-dot-white { background: #ffffff; border: 1.5px solid #94a3b8; animation-delay: .48s; }
 @keyframes cb-bounce {
     0%, 80%, 100% { transform: translateY(0) scale(.85); opacity: .45; }
@@ -328,25 +235,18 @@
 
 /* Input row */
 .cb-input-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    display: flex; align-items: center; gap: 8px;
     padding: 12px;
-    background: #fff;
-    border-top: 1px solid #e2e8f0;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); /* ✅ NEW: iOS safe area */
+    background: #fff; border-top: 1px solid #e2e8f0;
     flex-shrink: 0;
 }
 .cb-input {
-    flex: 1;
-    padding: 10px 16px;
-    border: 1.5px solid #e2e8f0;
-    border-radius: 24px;
-    font-size: 14px;
-    font-family: inherit;
-    outline: none;
+    flex: 1; padding: 10px 16px;
+    border: 1.5px solid #e2e8f0; border-radius: 24px;
+    font-size: 14px; font-family: inherit; outline: none;
     transition: border-color .2s, box-shadow .2s;
-    min-width: 0;
-    color: #1f2937;
+    min-width: 0; color: #1f2937;
 }
 .cb-input::placeholder { color: #94a3b8; }
 .cb-input:focus {
@@ -354,15 +254,10 @@
     box-shadow: 0 0 0 3px rgba(59,130,246,.12);
 }
 .cb-send {
-    width: 42px; height: 42px;
-    border-radius: 50%;
-    border: none;
+    width: 42px; height: 42px; border-radius: 50%; border: none;
     background: linear-gradient(135deg, #1e3a8a, #3b82f6);
-    color: #fff;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    color: #fff; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
     transition: transform .18s, box-shadow .2s;
     flex-shrink: 0;
 }
@@ -372,32 +267,45 @@
 }
 .cb-send:disabled { opacity: .55; cursor: not-allowed; }
 
-/* Mobile — full screen */
+/* ============================================
+   📱 MOBILE — full screen + keyboard aware
+   ============================================ */
 @media (max-width: 640px) {
     .cb-window {
         width: 100vw;
-        height: 100vh;
         max-width: 100vw;
+        /* ✅ NEW: dvh handles address bar hiding/showing */
+        height: 100vh;
+        height: 100dvh;
         max-height: 100vh;
-        top: 0 !important;
-        left: 0 !important;
-        right: 0 !important;
-        bottom: 0 !important;
+        max-height: 100dvh;
+        inset: 0 !important;
         border-radius: 0;
     }
-    .cb-fab { bottom: 15px; right: 10px;   }
-    /* Mobile पर hover नहीं — pill disable */
+
+    /* ✅ NEW: JS toggles this class when keyboard opens */
+    .cb-window.cb-kbd {
+        height: var(--cb-vvh, 100dvh) !important;
+        max-height: var(--cb-vvh, 100dvh) !important;
+    }
+
+    /* ✅ NEW: 16px stops iOS from auto-zooming on focus */
+    .cb-input { font-size: 16px; }
+
+    .cb-fab {
+        bottom: calc(15px + env(safe-area-inset-bottom, 0px));
+        right: 10px;
+    }
     .cb-fab:hover { width: 58px; }
     .cb-fab-text { display: none; }
 }
 </style>
 
 <!-- ═══════════════════════════════════════════════════
-     WIDGET HTML
+     WIDGET HTML (unchanged except enterkeyhint)
      ═══════════════════════════════════════════════════ -->
 <div class="cb-widget">
 
-    <!-- Floating button → pill on hover -->
     <button id="collegeBotFab" class="cb-fab" type="button" aria-label="Open GPCH Help Desk AI">
         <img src="{% static 'logo/help.ico' %}" alt="" class="cb-fab-logo"
              onerror="this.style.display='none'; this.parentElement.classList.add('cb-fab-nologo');">
@@ -407,7 +315,6 @@
         <span class="cb-fab-text">GPCH Help Desk AI</span>
     </button>
 
-    <!-- Chat window (slides up from bottom) -->
     <div id="collegeBotWindow" class="cb-window" role="dialog" aria-label="College Help Desk">
 
         <div id="collegeBotHeader" class="cb-header">
@@ -446,7 +353,8 @@
 
         <div class="cb-input-row">
             <input id="collegeBotInput" type="text" class="cb-input"
-                   placeholder="Ask anything..." autocomplete="off" maxlength="2000">
+                   placeholder="Ask anything..." autocomplete="off" maxlength="2000"
+                   enterkeyhint="send" autocapitalize="sentences">
             <button id="collegeBotSend" class="cb-send" type="button" aria-label="Send message">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
                     <path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/>
@@ -478,7 +386,6 @@
     var dragOffX = 0, dragOffY = 0;
     var isSending = false;
 
-    // ── Session ID ──
     var sessionId = localStorage.getItem('cb_session_id');
     if (!sessionId) {
         sessionId = 'web_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
@@ -489,20 +396,64 @@
         var m = document.cookie.match('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)');
         return m ? m.pop() : '';
     }
-    function escapeHtml(s) {
-        return String(s || '')
-            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
     function nowStr() {
         return new Date().toLocaleTimeString('en-US',
             { hour: '2-digit', minute: '2-digit' });
+    }
+
+    /* =========================================================
+       ✅ NEW: body scroll lock (mobile only, prevents iOS
+       page-jump when input is focused)
+       ========================================================= */
+    function lockScroll() {
+        if (window.innerWidth > 640) return;
+        document.documentElement.style.overflow = 'hidden';
+        document.body.style.overflow = 'hidden';
+        document.body.style.overscrollBehavior = 'none';
+    }
+    function unlockScroll() {
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+        document.body.style.overscrollBehavior = '';
+    }
+
+    /* =========================================================
+       ✅ NEW: visualViewport → adjusts window height to
+       match the visible area when the on-screen keyboard opens
+       ========================================================= */
+    function setupViewportHandler() {
+        var vv = window.visualViewport;
+        if (!vv) return; // very old browsers: rely on 100dvh fallback
+
+        function onVV() {
+            // Desktop or closed chat: reset and bail
+            if (!isOpen || window.innerWidth > 640) {
+                if (WIN.classList.contains('cb-kbd')) {
+                    WIN.classList.remove('cb-kbd');
+                    WIN.style.removeProperty('--cb-vvh');
+                }
+                return;
+            }
+
+            // Mobile + open: match window to the visible area
+            WIN.style.setProperty('--cb-vvh', vv.height + 'px');
+            WIN.classList.add('cb-kbd');
+
+            // Keep latest message visible above the keyboard
+            requestAnimationFrame(function () {
+                MSGS.scrollTop = MSGS.scrollHeight;
+            });
+        }
+
+        vv.addEventListener('resize', onVV);
+        vv.addEventListener('scroll', onVV);
     }
 
     // ── Open / Close ──
     function openChat() {
         isOpen = true;
         FAB.classList.add('cb-hidden');
-        // Reset position to last-saved corner
+
         var savedPos = localStorage.getItem('cb_corner');
         if (savedPos) {
             try {
@@ -514,12 +465,17 @@
             } catch (e) {}
         }
         WIN.classList.add('cb-open');
+        lockScroll();                                       // ✅ NEW
         setTimeout(function () { INPUT.focus(); }, 500);
     }
+
     function closeChat() {
         isOpen = false;
         WIN.classList.remove('cb-open');
+        WIN.classList.remove('cb-kbd');                     // ✅ NEW
+        WIN.style.removeProperty('--cb-vvh');               // ✅ NEW
         FAB.classList.remove('cb-hidden');
+        unlockScroll();                                     // ✅ NEW
     }
 
     FAB.addEventListener('click', openChat);
@@ -528,8 +484,9 @@
         if (e.key === 'Escape' && isOpen) closeChat();
     });
 
-    // ── Drag (pointer events = mouse + touch) ──
+    // ── Drag (desktop only — mobile is full-screen) ──
     function startDrag(e) {
+        if (window.innerWidth <= 640) return;               // ✅ NEW: skip on mobile
         if (e.target.closest('button')) return;
         isDragging = true;
         var rect = WIN.getBoundingClientRect();
@@ -556,7 +513,6 @@
         if (!isDragging) return;
         isDragging = false;
         WIN.style.transition = '';
-        // Snap to nearest corner
         var rect = WIN.getBoundingClientRect();
         var midX = rect.left + rect.width / 2;
         var midY = rect.top  + rect.height / 2;
@@ -595,7 +551,7 @@
     function showTyping() { TYPING.style.display = 'flex'; MSGS.scrollTop = MSGS.scrollHeight; }
     function hideTyping() { TYPING.style.display = 'none'; }
 
-    // ── Send message ──
+    // ── Send ──
     async function sendMessage() {
         var msg = INPUT.value.trim();
         if (!msg || isSending) return;
@@ -657,5 +613,8 @@
             sendMessage();
         }
     });
+
+    // ── Init keyboard handler ──
+    setupViewportHandler();                                 // ✅ NEW
 })();
 </script>

@@ -5,460 +5,879 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <!-- 🎯 मुख्य SEO Meta Tags -->
-  <title>Cheat Sheet Notes | स्टडी और कोडिंग नोट्स डाउनलोड करें</title>
-  <meta name="description" content="सभी विषयों और कोडिंग भाषाओं के सर्वश्रेष्ठ Cheat Sheets और परीक्षा नोट्स यहाँ प्राप्त करें। आसानी से खोजें और PDF या Google Drive लिंक के माध्यम से डाउनलोड करें।">
-  <meta name="keywords" content="Cheat Sheet, Exam Notes, Programming Cheat Sheets, PDF Study Material, College Notes">
-  <meta name="robots" content="index, follow">
+  <!-- 🎯 SEO Meta Tags (GPC Harsud focused) -->
+  <title>GPC Harsud Handwritten Notes & Cheat Sheets | Free PDF Download</title>
+  <meta name="description" content="GPC Harsud के सभी विषयों की Handwritten Notes, Cheat Sheets और Exam PDFs एक जगह। ब्राउज़ करें, सर्च करें और मुफ्त डाउनलोड करें।">
+  <meta name="keywords" content="GPC Harsud notes, handwritten notes GPC Harsud, cheat sheet notes, exam notes PDF, college study material, GPC Harsud study material, semester notes">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="GPC Harsud">
+  <link rel="canonical" href="{{ request.build_absolute_uri }}">
 
-  <!-- 🌐 सोशल मीडिया के लिए Open Graph Tags -->
+  <!-- 🌐 Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Cheat Sheet Notes | स्टडी और कोडिंग नोट्स">
-  <meta property="og:description" content="क्विक रिवीजन के लिए बेहतरीन चीट शीट्स और नोट्स। डाउनलोड करें PDF फाइलें एकदम मुफ्त।">
+  <meta property="og:site_name" content="GPC Harsud">
+  <meta property="og:title" content="GPC Harsud Handwritten Notes & Cheat Sheets">
+  <meta property="og:description" content="Quick revision के लिए सबसे अच्छी handwritten notes और cheat sheets। Free PDF download.">
   <meta property="og:url" content="{{ request.build_absolute_uri }}">
-  <!-- <meta property="og:image" content="{% static 'images/seo-banner.jpg' %}"> -->
+  <meta property="og:locale" content="hi_IN">
 
-  <!-- 💅 CSS Stylesheets -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- 🐦 Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="GPC Harsud Handwritten Notes & Cheat Sheets">
+  <meta name="twitter:description" content="Free handwritten notes & cheat sheets for GPC Harsud students.">
+
+  <!-- 🧠 Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "GPC Harsud Handwritten Notes & Cheat Sheets",
+    "description": "Handwritten notes and cheat sheets for GPC Harsud students — free PDF downloads.",
+    "url": "{{ request.build_absolute_uri }}",
+    "inLanguage": "hi-IN",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "GPC Harsud",
+      "url": "{{ request.scheme }}://{{ request.get_host }}"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "GPC Harsud"
+    }
+  }
+  </script>
+
+  <!-- 💅 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
 
   <style>
+    :root {
+      --bg: #f4f7fd;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e6edf7;
+      --brand: #0d47a1;
+      --brand-2: #1565c0;
+      --accent: #2563eb;
+      --ring: rgba(37, 99, 235, .18);
+    }
+
+    * { -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+
     body {
-     
-    background-color: #f5f8ff;
-    background-image: radial-gradient(rgba(13, 71, 161, 0.18) 1.2px, transparent 1.2px);
-    background-size: 22px 22px;
-    z-index: 0;
-}
- 
-</style>
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(13, 71, 161, .16) 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
+    }
+
+    /* ===== Page head ===== */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .page-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      margin: 0;
+      color: var(--ink);
+    }
+    .page-title .brand { color: var(--brand); }
+    .page-sub { color: var(--muted); font-size: .9rem; margin: .15rem 0 0; }
+
+    .count-chip {
+      display: inline-flex; align-items: center; gap: .3rem;
+      font-size: .78rem; font-weight: 600;
+      color: var(--brand); background: #e8f0fe;
+      border-radius: 999px; padding: .3rem .7rem; white-space: nowrap;
+    }
+
+    /* ===== Sticky toolbar ===== */
+    .toolbar {
+      position: sticky; top: 0; z-index: 20;
+      padding: .65rem 0; margin-bottom: .5rem;
+      background: linear-gradient(to bottom, rgba(244,247,253,.96) 60%, rgba(244,247,253,.75));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .search-wrap { position: relative; }
+    .search-ico {
+      position: absolute; left: .85rem; top: 50%; transform: translateY(-50%);
+      width: 18px; height: 18px; color: var(--muted); pointer-events: none;
+    }
+    #searchInput {
+      height: 46px; padding-left: 2.6rem; padding-right: 2.6rem;
+      border-radius: 12px; border: 1.5px solid var(--line);
+      background: #fff; font-size: .95rem;
+      box-shadow: 0 1px 2px rgba(15,23,42,.04);
+      transition: border-color .15s, box-shadow .15s;
+    }
+    #searchInput:focus {
+      border-color: var(--accent); box-shadow: 0 0 0 4px var(--ring); outline: none;
+    }
+    .search-clear {
+      position: absolute; right: .55rem; top: 50%; transform: translateY(-50%);
+      width: 28px; height: 28px; display: none;
+      align-items: center; justify-content: center;
+      border: 0; border-radius: 50%; background: #eef2f9; color: #64748b;
+      font-size: 1.1rem; line-height: 1; cursor: pointer; padding: 0;
+    }
+    .search-clear.show { display: flex; }
+    .search-clear:hover { background: #fee2e2; color: #dc2626; }
+
+    .filter-select {
+      height: 46px; border-radius: 12px;
+      border: 1.5px solid var(--line); background: #fff;
+      font-size: .9rem; font-weight: 500;
+      box-shadow: 0 1px 2px rgba(15,23,42,.04);
+    }
+    .filter-select:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--ring); outline: none; }
+
+    .btn-add {
+      height: 46px; padding: 0 1.1rem; border-radius: 12px; border: 0;
+      background: linear-gradient(180deg, var(--brand-2), var(--brand)); color: #fff;
+      font-weight: 600; font-size: .9rem; white-space: nowrap;
+      box-shadow: 0 6px 14px -6px rgba(13,71,161,.55);
+      transition: transform .12s, box-shadow .15s;
+    }
+    .btn-add:hover { transform: translateY(-1px); box-shadow: 0 10px 20px -8px rgba(13,71,161,.6); }
+    .btn-add:active { transform: translateY(0); }
+
+    /* ===== Board ===== */
+    .board {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 4px 20px -8px rgba(15,23,42,.10);
+      overflow: hidden;
+    }
+
+    /* ===== Desktop table ===== */
+    .notes-table {
+      border-collapse: separate; border-spacing: 0; margin: 0; width: 100%;
+    }
+    .notes-table thead th {
+      background: var(--brand); color: #fff;
+      font-size: .74rem; font-weight: 600;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: .8rem 1rem; border: 0; white-space: nowrap;
+    }
+    .notes-table tbody td {
+      padding: .85rem 1rem;
+      border-bottom: 1px solid var(--line);
+      background: #fff; font-size: .95rem;
+    }
+    .notes-table tbody tr:last-child td { border-bottom: 0; }
+    .notes-table tbody tr.notes-row:hover td { background: #f8fbff; }
+
+    .notes-table mark {
+      padding: 0 .12em; border-radius: .15em;
+      background: #fde68a; color: inherit;
+    }
+
+    .title-main { font-weight: 600; color: var(--ink); }
+
+    .badge-vis {
+      display: inline-block; font-size: .74rem; font-weight: 700;
+      padding: .22rem .55rem; border-radius: .4rem; white-space: nowrap;
+    }
+    .badge-vis.pub { background: #dcfce7; color: #166534; }
+    .badge-vis.pri { background: #e2e8f0; color: #475569; }
+
+    .cat-chip {
+      display: inline-block; font-size: .78rem; font-weight: 600;
+      color: #1e3a8a; background: #e8f0fe; border: 1px solid #d3e3fd;
+      border-radius: .4rem; padding: .18rem .5rem; white-space: nowrap;
+    }
+
+    .file-btn {
+      display: inline-flex; align-items: center; gap: .35rem;
+      font-size: .82rem; font-weight: 600; padding: .38rem .75rem;
+      border-radius: .55rem; border: 1px solid #fecaca;
+      background: #fef2f2; color: #b91c1c; text-decoration: none;
+      transition: background .15s, border-color .15s;
+    }
+    .file-btn:hover { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+
+    .act-btn {
+      font-size: .78rem; font-weight: 600; padding: .32rem .65rem;
+      border-radius: .5rem; border: 1px solid transparent;
+    }
+    .act-edit { background: #fff7e6; color: #b45309; border-color: #fde3ab; }
+    .act-edit:hover { background: #fdeccb; }
+    .act-del  { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+    .act-del:hover  { background: #fee2e2; }
+    .read-only {
+      display: inline-flex; align-items: center; gap: .3rem;
+      font-size: .78rem; color: #94a3b8;
+    }
+
+    /* ===== Empty / loading ===== */
+    .msg-row td { padding: 3rem 1rem !important; text-align: center; }
+    .empty-ico { font-size: 2.2rem; line-height: 1; margin-bottom: .5rem; }
+    .spinner {
+      width: 34px; height: 34px; margin: 0 auto;
+      border: 3px solid #e2e8f0; border-top-color: var(--accent);
+      border-radius: 50%; animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ===== Pagination ===== */
+    #pagination { flex-wrap: wrap; row-gap: .4rem; margin-bottom: 0; }
+    #pagination .page-link {
+      cursor: pointer; border: 1px solid var(--line);
+      color: var(--ink); font-size: .88rem;
+      padding: .4rem .75rem; border-radius: .55rem !important;
+      margin: 0 .15rem; background: #fff;
+    }
+    #pagination .page-link:hover { background: #f1f5fd; border-color: #c9d8f0; }
+    #pagination .page-item.active .page-link {
+      background: var(--brand); border-color: var(--brand); color: #fff;
+    }
+    #pagination .page-item.disabled .page-link { opacity: .45; background: #fff; }
+
+    /* ===== Modal ===== */
+    .modal-content { border: 0; border-radius: 14px; overflow: hidden; }
+    .modal-header, .modal-footer { border-color: var(--line); }
+    .form-label {
+      font-size: .8rem; font-weight: 700; color: #475569;
+      text-transform: uppercase; letter-spacing: .04em;
+    }
+    .form-control, .form-select { border-radius: .6rem; border-color: #dbe4f0; }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring);
+    }
+
+    /* ============================================================
+       📱 MOBILE → table becomes cards
+       ============================================================ */
+    @media (max-width: 767.98px) {
+      .page-title { font-size: 1.18rem; }
+      .page-sub { font-size: .82rem; }
+
+      .notes-table thead { display: none; }
+      .notes-table, .notes-table tbody { display: block; }
+      .notes-table tbody tr { display: block; }
+      .notes-table tbody td {
+        display: block; padding: 0; border: 0;
+        background: transparent; font-size: .9rem;
+      }
+
+      .notes-table tbody tr.notes-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "title   title"
+          "cat     vis"
+          "owner   updated"
+          "pdf     pdf"
+          "actions actions";
+        align-items: center;
+        gap: .45rem .65rem;
+        padding: .85rem .95rem;
+        margin: 0 0 .7rem;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 1px 3px rgba(15,23,42,.05);
+      }
+      .notes-table tbody tr.notes-row:last-child { margin-bottom: 0; }
+      .notes-table tbody tr.notes-row:hover td { background: transparent; }
+
+      .cell-id { display: none; }
+      .cell-title   { grid-area: title; }
+      .cell-cat     { grid-area: cat; justify-self: start; }
+      .cell-vis     { grid-area: vis; justify-self: end; }
+      .cell-owner   { grid-area: owner; justify-self: start; color: var(--muted); font-size: .85rem; }
+      .cell-updated { grid-area: updated; justify-self: end; color: var(--muted); font-size: .82rem; }
+      .cell-pdf     { grid-area: pdf; }
+      .cell-actions { grid-area: actions; justify-self: stretch; }
+
+      .cell-owner::before   { content: "👤 "; }
+      .cell-updated::before { content: "🗓 "; }
+
+      .title-main {
+        display: block; font-size: 1rem; line-height: 1.35;
+        font-weight: 700; word-break: break-word;
+      }
+
+      .file-btn { width: 100%; justify-content: center; padding: .55rem .75rem; font-size: .88rem; }
+
+      .cell-actions { display: flex; gap: .4rem; }
+      .cell-actions > * { flex: 1; }
+      .cell-actions .act-btn { width: 100%; }
+      .cell-actions .read-only {
+        justify-content: center; width: 100%;
+        padding: .45rem; background: #f8fafc;
+        border: 1px dashed var(--line); border-radius: .55rem;
+      }
+
+      .msg-row td { padding: 3rem 1rem !important; }
+
+      .board { border-radius: 12px; }
+      #pagination .page-link { padding: .35rem .6rem; font-size: .82rem; margin: 0 .1rem; }
+    }
+
+    @media (max-width: 575.98px) {
+      .container { padding-left: .8rem; padding-right: .8rem; }
+      .toolbar .row { --bs-gutter-x: .5rem; }
+    }
+  </style>
 </head>
 
-<body class=" ">
+<body>
 
-  <!-- 🧭 नेविगेशन बार -->
-  <nav class="navbar navbar-expand-lg" id="navbar" style="background:transparent; padding: 0% !important;">
+  <!-- 🧭 Navbar -->
+  <nav class="navbar navbar-expand-lg" id="navbar" style="background:transparent; padding:0 !important;">
     {% include 'navbar.html' %}
   </nav>
 
-<div class="container py-4">
+  <div class="container py-3 py-md-4">
 
-  <!-- SEO बेस्ट प्रैक्टिस: मुख्य हेडिंग हमेशा H1 होनी चाहिए -->
-  <h1 class="h3 mb-3">Students HandWriten Notes</h1>
-
-  <!-- 🔍 Search / Filter Bar -->
-  <div class="row g-2 mb-3">
-    <div class="col-md-4">
-      <input id="searchInput" class="form-control" placeholder="Search title / content...">
-    </div>
-    <div class="col-md-3">
-      <select id="categoryFilter" class="form-select">
-        <option value="">All Categories</option>
-      </select>
-    </div>
-    <div class="col-md-3">
-      <select id="orderFilter" class="form-select">
-        <option value="-created_at">Newest first</option>
-        <option value="created_at">Oldest first</option>
-        <option value="title">Title A-Z</option>
-      </select>
-    </div>
-    
-    {% if user.is_authenticated %}
-      <div class="col-md-2 text-end">
-      <button class="btn btn-primary w-100" onclick="openCreate()">
-        <i class="bi bi-plus-lg"></i> New
-      </button>
+    <!-- Page Head -->
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">
+          <span class="brand">GPC Harsud</span> Handwritten Notes
+        </h1>
+        <p class="page-sub">Cheat sheets, exam notes और PDF study material — free download</p>
+      </div>
+      <span class="count-chip" id="countChip" hidden></span>
     </div>
 
-    {% else %}
-     <div class="col-md-2 text-end">
-    <button class="btn btn-outline-danger" > Login First </button>
+    <!-- Sticky toolbar -->
+    <div class="toolbar">
+      <div class="row g-2 align-items-stretch">
+        <div class="col-12 col-md-4">
+          <div class="search-wrap">
+            <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="searchInput" class="form-control"
+                   placeholder="Search title / category / owner…"
+                   autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="search-clear" id="searchClear" aria-label="Clear">&times;</button>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <select id="categoryFilter" class="form-select filter-select">
+            <option value="">All Categories</option>
+          </select>
+        </div>
+        <div class="col-6 col-md-3">
+          <select id="orderFilter" class="form-select filter-select">
+            <option value="-created_at">Newest first</option>
+            <option value="created_at">Oldest first</option>
+            <option value="title">Title A–Z</option>
+          </select>
+        </div>
+        <div class="col-12 col-md-2">
+          {% if user.is_authenticated %}
+            <button class="btn-add w-100" onclick="openCreate()">
+              <i class="bi bi-plus-lg"></i> New
+            </button>
+          {% else %}
+            <button class="btn-add w-100" style="background:linear-gradient(180deg,#ef4444,#dc2626);"
+                    onclick="location.href='/login/'">
+              <i class="bi bi-box-arrow-in-right"></i> Login
+            </button>
+          {% endif %}
+        </div>
+      </div>
     </div>
-    {% endif %}
-      
-  </div>
 
-  <!-- 📊 Table -->
-  <div class="card shadow-sm">
-    <div class="table-responsive">
-      <table class="table table-hover align-middle mb-0">
-        <thead class="table-dark">
+    <!-- Board -->
+    <div class="board">
+      <table class="notes-table">
+        <thead>
           <tr>
-            <th>#</th>
+            <th style="width:56px">#</th>
             <th>Title</th>
             <th>Category</th>
             <th>Owner</th>
             <th>PDF</th>
             <th>Visibility</th>
             <th>Updated</th>
-            <th class="text-end">Actions</th>
+            <th class="text-end" style="width:150px">Actions</th>
           </tr>
         </thead>
         <tbody id="tableBody">
-          <tr><td colspan="8" class="text-center py-4">Loading...</td></tr>
+          <tr class="msg-row"><td colspan="8"><div class="spinner"></div></td></tr>
         </tbody>
       </table>
     </div>
+
+    <nav class="mt-3">
+      <ul class="pagination justify-content-center" id="pagination"></ul>
+    </nav>
   </div>
 
-  <nav class="mt-3">
-    <ul class="pagination justify-content-center" id="pagination"></ul>
-  </nav>
-</div>
-
-<!-- ============================= -->
-<!-- 📝 Create / Edit Modal         -->
-<!-- ============================= -->
-<div class="modal fade" id="sheetModal" tabindex="-1">
-  <div class="modal-dialog modal-lg">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="modalTitle">New Sheet</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-      </div>
-      <div class="modal-body">
-        <input type="hidden" id="sheetId">
-
-        <div class="mb-2">
-          <label class="form-label" for="sheetTitle">Title</label>
-          <input id="sheetTitle" class="form-control" required>
+  <!-- ============================= -->
+  <!-- Create / Edit Modal           -->
+  <!-- ============================= -->
+  <div class="modal fade" id="sheetModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalTitle">New Sheet</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
         </div>
+        <div class="modal-body">
+          <input type="hidden" id="sheetId">
 
-        <div class="mb-2">
-          <label class="form-label" for="sheetCategory">Category</label>
-          <select id="sheetCategory" class="form-select"></select>
-        </div>
-
-        <div class="mb-2">
-          <label class="form-label" for="sheetContent">Content</label>
-          <textarea id="sheetContent" class="form-control" rows="4"></textarea>
-        </div>
-
-        <!-- 🆕 PDF source -->
-        <div class="row g-2">
-          <div class="col-md-6">
-            <label class="form-label" for="sheetFile">
-              Upload PDF <small class="text-muted">(file)</small>
-            </label>
-            <input id="sheetFile" type="file" accept="application/pdf" class="form-control">
-            <div id="currentFile" class="form-text"></div>
+          <div class="mb-2">
+            <label class="form-label" for="sheetTitle">Title</label>
+            <input id="sheetTitle" class="form-control" required maxlength="200">
           </div>
-          <div class="col-md-6">
-            <label class="form-label" for="sheetGoogleLink">
-              Google Drive link <small class="text-muted">(ya ye)</small>
-            </label>
-            <input id="sheetGoogleLink" type="url" class="form-control"
-                   placeholder="https://drive.google.com/file/d/.../view">
-            <div class="form-text">Public share link paste karo.</div>
+
+          <div class="mb-2">
+            <label class="form-label" for="sheetCategory">Category</label>
+            <select id="sheetCategory" class="form-select"></select>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label" for="sheetContent">Content</label>
+            <textarea id="sheetContent" class="form-control" rows="4"></textarea>
+          </div>
+
+          <div class="row g-2">
+            <div class="col-md-6">
+              <label class="form-label" for="sheetFile">
+                Upload PDF <small class="text-muted">(file)</small>
+              </label>
+              <input id="sheetFile" type="file" accept="application/pdf" class="form-control">
+              <div id="currentFile" class="form-text"></div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="sheetGoogleLink">
+                Google Drive link <small class="text-muted">(या ये)</small>
+              </label>
+              <input id="sheetGoogleLink" type="url" class="form-control"
+                     placeholder="https://drive.google.com/file/d/.../view">
+              <div class="form-text">Public share link paste karo.</div>
+            </div>
+          </div>
+
+          <div class="form-check mt-3">
+            <input id="sheetPublic" type="checkbox" class="form-check-input" checked>
+            <label class="form-check-label" for="sheetPublic">Public</label>
           </div>
         </div>
-
-        <div class="form-check mt-3">
-          <input id="sheetPublic" type="checkbox" class="form-check-input" checked>
-          <label class="form-check-label" for="sheetPublic">Public</label>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-success" onclick="saveSheet()">Save</button>
         </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-        <button class="btn btn-success" onclick="saveSheet()">Save</button>
       </div>
     </div>
   </div>
-</div>
 
-<!-- ============================= -->
-<!-- ⚙️ Scripts                    -->
-<!-- ============================= -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-/* =========================================================
-   Globals
-   ========================================================= */
-const API = "/api";
-let modal;
-let currentPage = 1;
+  <!-- ============================= -->
+  <!-- Scripts                       -->
+  <!-- ============================= -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+  /* =========================================================
+     Globals
+     ========================================================= */
+  const API = "/api";
+  let modal;
+  let currentPage = 1;
+  let currentSearch = "";
+  let cache = {};   // id -> sheet (for edit)
 
-/* =========================================================
-   Init
-   ========================================================= */
-document.addEventListener("DOMContentLoaded", () => {
-  modal = new bootstrap.Modal(document.getElementById("sheetModal"));
+  /* =========================================================
+     Init
+     ========================================================= */
+  document.addEventListener("DOMContentLoaded", () => {
+    modal = new bootstrap.Modal(document.getElementById("sheetModal"));
 
-  loadCategories();
-  loadSheets();
+    loadCategories();
+    loadSheets();
 
-  document.getElementById("searchInput")
-    .addEventListener("input", debounce(() => loadSheets(1), 400));
-  document.getElementById("categoryFilter")
-    .addEventListener("change", () => loadSheets(1));
-  document.getElementById("orderFilter")
-    .addEventListener("change", () => loadSheets(1));
-});
+    const searchInput = document.getElementById("searchInput");
+    const searchClear = document.getElementById("searchClear");
 
-/* =========================================================
-   Helpers
-   ========================================================= */
-function getCookie(name) {
-  const v = document.cookie.match('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)');
-  return v ? v.pop() : '';
-}
-
-function debounce(fn, ms) {
-  let t;
-  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };
-}
-
-function escapeHtml(str) {
-  return String(str ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  })[c]);
-}
-
-/* =========================================================
-   Categories
-   ========================================================= */
-async function loadCategories() {
-  try {
-    const res  = await fetch(`${API}/categories/`);
-    const data = await res.json();
-    const list = Array.isArray(data) ? data : (data.results || []);
-    const opts = list.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join("");
-
-    document.getElementById("categoryFilter").innerHTML =
-      `<option value="">All Categories</option>${opts}`;
-    document.getElementById("sheetCategory").innerHTML =
-      `<option value="">-- None --</option>${opts}`;
-  } catch (e) {
-    console.error("Categories load failed", e);
-  }
-}
-
-/* =========================================================
-   Load Sheets
-   ========================================================= */
-async function loadSheets(page = 1) {
-  currentPage = page;
-
-  const search   = document.getElementById("searchInput").value.trim();
-  const category = document.getElementById("categoryFilter").value;
-  const ordering = document.getElementById("orderFilter").value;
-
-  const params = new URLSearchParams({ page, ordering });
-  if (search)   params.set("search", search);
-  if (category) params.set("category", category);
-
-  const tbody = document.getElementById("tableBody");
-  tbody.innerHTML = `<tr><td colspan="8" class="text-center py-4">Loading...</td></tr>`;
-
-  let data;
-  try {
-    const res = await fetch(`${API}/sheets/?${params}`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    data = await res.json();
-  } catch (e) {
-    console.error(e);
-    tbody.innerHTML = `<tr><td colspan="8" class="text-center text-danger py-4">
-        Failed to load data</td></tr>`;
-    return;
-  }
-
-  const rows = data.results || data;
-  if (!rows.length) {
-    tbody.innerHTML = `<tr><td colspan="8" class="text-center py-4">No records</td></tr>`;
-    document.getElementById("pagination").innerHTML = "";
-    return;
-  }
-
-  /* -------- Build table rows -------- */
-  tbody.innerHTML = rows.map((s, i) => {
-    const canEdit = s.can_edit;
-
-    // ✅ PDF cell — direct link, new tab
-    let pdfCell = `<span class="text-muted small">—</span>`;
-    if (s.pdf_view_url) {
-      const badge = s.file ? "File" : "Drive";
-      pdfCell = `<a class="btn btn-sm btn-outline-danger"
-                   href="${s.pdf_view_url}"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                   <i class="bi bi-file-earmark-pdf"></i> ${badge}
-                 </a>`;
-    }
-
-    // ✅ Permission-based action buttons
-    const actions = canEdit
-      ? `<button class="btn btn-sm btn-outline-primary me-1"
-                onclick='openEdit(${JSON.stringify(s).replace(/'/g, "&#39;")})'
-                title="Edit">
-           <i class="bi bi-pencil"></i>
-         </button>
-         <button class="btn btn-sm btn-outline-danger"
-                onclick="deleteSheet(${s.id})"
-                title="Delete">
-           <i class="bi bi-trash"></i>
-         </button>`
-      : `<span class="text-muted small"><i class="bi bi-lock"></i> read only</span>`;
-
-    return `<tr>
-      <td>${(page - 1) * 10 + i + 1}</td>
-      <td><strong>${escapeHtml(s.title)}</strong></td>
-      <td>${escapeHtml(s.category_name || "-")}</td>
-      <td>${escapeHtml(s.owner_name || "-")}</td>
-      <td>${pdfCell}</td>
-      <td>${s.is_public
-            ? '<span class="badge bg-success">Public</span>'
-            : '<span class="badge bg-secondary">Private</span>'}</td>
-      <td>${new Date(s.updated_at).toLocaleDateString()}</td>
-      <td class="text-end">${actions}</td>
-    </tr>`;
-  }).join("");
-
-  renderPagination(data, page);
-}
-
-/* =========================================================
-   Pagination
-   ========================================================= */
-function renderPagination(data, activePage) {
-  const el = document.getElementById("pagination");
-  if (!el) return;
-
-  if (!data.count || data.count <= 10) { el.innerHTML = ""; return; }
-
-  const totalPages = Math.ceil(data.count / 10);
-  let html = "";
-
-  html += `<li class="page-item ${data.previous ? "" : "disabled"}">
-             <button class="page-link" onclick="loadSheets(${activePage - 1})">
-               Previous
-             </button>
-           </li>`;
-
-  for (let p = 1; p <= totalPages; p++) {
-    html += `<li class="page-item ${p === activePage ? "active" : ""}">
-               <button class="page-link" onclick="loadSheets(${p})">${p}</button>
-             </li>`;
-  }
-
-  html += `<li class="page-item ${data.next ? "" : "disabled"}">
-             <button class="page-link" onclick="loadSheets(${activePage + 1})">
-               Next
-             </button>
-           </li>`;
-
-  el.innerHTML = html;
-}
-
-/* =========================================================
-   Create / Edit Modal
-   ========================================================= */
-function openCreate() {
-  document.getElementById("modalTitle").textContent = "New Sheet";
-  document.getElementById("sheetId").value = "";
-  document.getElementById("sheetTitle").value = "";
-  document.getElementById("sheetCategory").value = "";
-  document.getElementById("sheetContent").value = "";
-  document.getElementById("sheetFile").value = "";
-  document.getElementById("sheetGoogleLink").value = "";
-  document.getElementById("sheetPublic").checked = true;
-  document.getElementById("currentFile").innerHTML = "";
-  modal.show();
-}
-
-function openEdit(sheet) {
-  document.getElementById("modalTitle").textContent = "Edit Sheet";
-  document.getElementById("sheetId").value = sheet.id;
-  document.getElementById("sheetTitle").value = sheet.title || "";
-  document.getElementById("sheetCategory").value = sheet.category || "";
-  document.getElementById("sheetContent").value = sheet.content || "";
-  document.getElementById("sheetFile").value = "";                       // reset
-  document.getElementById("sheetGoogleLink").value = sheet.google_link || "";  // ✅ correct name
-  document.getElementById("sheetPublic").checked = !!sheet.is_public;
-
-  document.getElementById("currentFile").innerHTML = sheet.file_url
-    ? `Current: <a href="${sheet.file_url}" target="_blank">view</a>`
-    : "";
-  modal.show();
-}
-
-/* =========================================================
-   Save (Create / Update)
-   ========================================================= */
-async function saveSheet() {
-  const id         = document.getElementById("sheetId").value;
-  const title      = document.getElementById("sheetTitle").value.trim();
-  const category   = document.getElementById("sheetCategory").value;
-  const content    = document.getElementById("sheetContent").value;
-  const googleLink = document.getElementById("sheetGoogleLink").value.trim();
-  const isPublic   = document.getElementById("sheetPublic").checked;
-  const fileInput  = document.getElementById("sheetFile");
-
-  /* 🔎 Validation */
-  if (!title) { alert("Title is required!"); return; }
-  if (!id && !fileInput.files.length && !googleLink) {
-    alert("File ya Google link me se ek zaroor do.");
-    return;
-  }
-
-  /* 📦 FormData (file + link + text) */
-  const fd = new FormData();
-  fd.append("title", title);
-  fd.append("category", category || "");
-  fd.append("content", content);
-  fd.append("google_link", googleLink);
-  fd.append("is_public", isPublic);
-  if (fileInput.files.length) {
-    fd.append("file", fileInput.files[0]);         // ✅ single file
-  }
-
-  const url    = id ? `${API}/sheets/${id}/` : `${API}/sheets/`;
-  const method = id ? "PATCH" : "POST";            // ✅ PATCH for update
-
-  try {
-    const res = await fetch(url, {
-      method,
-      headers: { "X-CSRFToken": getCookie("csrftoken") },  // ❗ Content-Type mat do
-      body: fd,
+    searchInput.addEventListener("input", (e) => {
+      const v = e.target.value;
+      searchClear.classList.toggle("show", v.length > 0);
+      debouncedLoad(1);
+    });
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      searchClear.classList.remove("show");
+      searchInput.focus();
+      loadSheets(1);
     });
 
-    if (res.ok) {
-      modal.hide();
-      loadSheets(currentPage);
-    } else {
-      const err = await res.json().catch(() => ({}));
-      alert("Error saving:\n" + JSON.stringify(err, null, 2));
-    }
-  } catch (e) {
-    console.error(e);
-    alert("Something went wrong!");
+    document.getElementById("categoryFilter").addEventListener("change", () => loadSheets(1));
+    document.getElementById("orderFilter").addEventListener("change", () => loadSheets(1));
+  });
+
+  /* =========================================================
+     Helpers
+     ========================================================= */
+  function getCookie(name) {
+    const v = document.cookie.match('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)');
+    return v ? v.pop() : '';
   }
-}
 
-/* =========================================================
-   Delete
-   ========================================================= */
-async function deleteSheet(id) {
-  if (!confirm("Are you sure you want to delete this sheet?")) return;
-
-  try {
-    const res = await fetch(`${API}/sheets/${id}/`, {
-      method: "DELETE",
-      headers: { "X-CSRFToken": getCookie("csrftoken") },
-    });
-
-    if (res.status === 204) {
-      loadSheets(currentPage);
-    } else {
-      alert("Delete failed (permission?).");
-    }
-  } catch (e) {
-    console.error(e);
-    alert("Something went wrong!");
+  let _debT;
+  function debouncedLoad(page) {
+    clearTimeout(_debT);
+    _debT = setTimeout(() => loadSheets(page), 350);
   }
-}
-</script>
+
+  function esc(str) {
+    return String(str ?? "").replace(/[&<>"']/g, c => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[c]);
+  }
+
+  function highlight(text, term) {
+    const safe = esc(text);
+    if (!term) return safe;
+    const tokens = term.trim().split(/\s+/).filter(Boolean)
+      .map(esc).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    if (!tokens.length) return safe;
+    return safe.replace(new RegExp(`(${tokens.join("|")})`, "gi"), "<mark>$1</mark>");
+  }
+
+  /* =========================================================
+     ⭐ Relevance — matched items top pe (page ke andar)
+     ========================================================= */
+  function relevanceScore(item, term) {
+    if (!term) return 0;
+    const q = term.toLowerCase().trim();
+    const tokens = q.split(/\s+/).filter(Boolean);
+
+    const fields = [
+      { v: (item.title || "").toLowerCase(),        w: 10 },
+      { v: (item.category_name || "").toLowerCase(), w: 6 },
+      { v: (item.owner_name || "").toLowerCase(),    w: 4 },
+      { v: (item.content || "").toLowerCase(),       w: 2 }
+    ];
+
+    let score = 0;
+    for (const f of fields) {
+      if (!f.v) continue;
+      if (f.v === q)              score += f.w * 12;
+      else if (f.v.startsWith(q)) score += f.w * 7;
+      else if (f.v.includes(q))   score += f.w * 5;
+    }
+    for (const t of tokens) {
+      for (const f of fields) {
+        if (!f.v) continue;
+        if (f.v === t)              score += f.w * 4;
+        else if (f.v.startsWith(t)) score += f.w * 2;
+        else if (f.v.includes(t))   score += f.w;
+      }
+    }
+    return score;
+  }
+
+  function sortByRelevance(rows, term) {
+    if (!term) return rows;
+    return rows
+      .map(r => ({ r, s: relevanceScore(r, term) }))
+      .sort((a, b) => b.s - a.s)
+      .map(x => x.r);
+  }
+
+  /* =========================================================
+     Categories
+     ========================================================= */
+  async function loadCategories() {
+    try {
+      const res  = await fetch(`${API}/categories/`);
+      const data = await res.json();
+      const list = Array.isArray(data) ? data : (data.results || []);
+      const opts = list.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
+
+      document.getElementById("categoryFilter").innerHTML =
+        `<option value="">All Categories</option>${opts}`;
+      document.getElementById("sheetCategory").innerHTML =
+        `<option value="">-- None --</option>${opts}`;
+    } catch (e) {
+      console.error("Categories load failed", e);
+    }
+  }
+
+  /* =========================================================
+     Load Sheets
+     ========================================================= */
+  async function loadSheets(page = 1) {
+    currentPage   = page;
+    currentSearch = document.getElementById("searchInput").value.trim();
+
+    const category = document.getElementById("categoryFilter").value;
+    const ordering = document.getElementById("orderFilter").value;
+
+    const params = new URLSearchParams({ page, ordering });
+    if (currentSearch) params.set("search", currentSearch);
+    if (category)      params.set("category", category);
+
+    const tbody = document.getElementById("tableBody");
+    tbody.innerHTML = `<tr class="msg-row"><td colspan="8"><div class="spinner"></div></td></tr>`;
+
+    let data;
+    try {
+      const res = await fetch(`${API}/sheets/?${params}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      data = await res.json();
+    } catch (e) {
+      console.error(e);
+      tbody.innerHTML =
+        `<tr class="msg-row"><td colspan="8">
+           <div class="empty-ico">⚠️</div>
+           <div class="fw-semibold">Could not load notes</div>
+           <div class="text-muted small">${esc(e.message)}</div>
+         </td></tr>`;
+      document.getElementById("countChip").hidden = true;
+      return;
+    }
+
+    const rows = data.results || data;
+    const chip = document.getElementById("countChip");
+    const total = data.count ?? rows.length;
+    chip.hidden = !total;
+    if (total) chip.textContent = `${total} note${total > 1 ? "s" : ""}`;
+
+    if (!rows.length) {
+      tbody.innerHTML =
+        `<tr class="msg-row"><td colspan="8">
+           <div class="empty-ico">🔍</div>
+           <div class="fw-semibold">No notes found${currentSearch ? ` for “${esc(currentSearch)}”` : ""}</div>
+           <div class="text-muted small">Try a different keyword or clear the filters</div>
+         </td></tr>`;
+      document.getElementById("pagination").innerHTML = "";
+      return;
+    }
+
+    const sorted = sortByRelevance(rows, currentSearch);
+
+    tbody.innerHTML = sorted.map((s, i) => {
+      cache[s.id] = s;
+
+      const canEdit = s.can_edit;
+      const seq = (page - 1) * 10 + i + 1;
+
+      /* PDF cell */
+      let pdfCell = `<span class="text-muted small">—</span>`;
+      if (s.pdf_view_url) {
+        const badge = s.file ? "File" : "Drive";
+        pdfCell = `<a class="file-btn" href="${esc(s.pdf_view_url)}"
+                     target="_blank" rel="noopener noreferrer">
+                     <i class="bi bi-file-earmark-pdf"></i> ${badge} PDF
+                   </a>`;
+      }
+
+      /* Actions */
+      const actions = canEdit
+        ? `<span class="d-inline-flex gap-1">
+             <button class="btn act-btn act-edit" onclick="openEdit(${s.id})" title="Edit">
+               <i class="bi bi-pencil"></i> Edit
+             </button>
+             <button class="btn act-btn act-del" onclick="deleteSheet(${s.id})" title="Delete">
+               <i class="bi bi-trash"></i> Delete
+             </button>
+           </span>`
+        : `<span class="read-only"><i class="bi bi-lock"></i> read only</span>`;
+
+      /* Category chip */
+      const catCell = s.category_name
+        ? `<span class="cat-chip">${highlight(s.category_name, currentSearch)}</span>`
+        : `<span class="text-muted small">—</span>`;
+
+      /* Visibility badge */
+      const visCell = s.is_public
+        ? `<span class="badge-vis pub">Public</span>`
+        : `<span class="badge-vis pri">Private</span>`;
+
+      /* Owner */
+      const ownerCell = s.owner_name
+        ? highlight(s.owner_name, currentSearch)
+        : `<span class="text-muted small">—</span>`;
+
+      /* Updated */
+      const updCell = s.updated_at
+        ? new Date(s.updated_at).toLocaleDateString(undefined, {
+            day: "2-digit", month: "short", year: "numeric"
+          })
+        : "—";
+
+      return `<tr class="notes-row">
+        <td class="cell-id">${seq}</td>
+        <td class="cell-title"><span class="title-main">${highlight(s.title, currentSearch)}</span></td>
+        <td class="cell-cat">${catCell}</td>
+        <td class="cell-owner">${ownerCell}</td>
+        <td class="cell-pdf">${pdfCell}</td>
+        <td class="cell-vis">${visCell}</td>
+        <td class="cell-updated">${updCell}</td>
+        <td class="cell-actions text-end">${actions}</td>
+      </tr>`;
+    }).join("");
+
+    renderPagination(data, page);
+  }
+
+  /* =========================================================
+     Pagination (windowed)
+     ========================================================= */
+  function renderPagination(data, activePage) {
+    const el = document.getElementById("pagination");
+    if (!el) return;
+
+    const total = data.count || 0;
+    if (total <= 10) { el.innerHTML = ""; return; }
+
+    const totalPages = Math.ceil(total / 10);
+    let html = "";
+
+    const mk = (label, page, disabled, active) => {
+      return `<li class="page-item ${disabled ? "disabled" : ""} ${active ? "active" : ""}">
+                <button class="page-link" ${disabled ? "disabled" : ""}
+                        onclick="loadSheets(${page})">${label}</button>
+              </li>`;
+    };
+
+    html += mk("«", activePage - 1, activePage === 1, false);
+
+    for (let p = 1; p <= totalPages; p++) {
+      if (p === 1 || p === totalPages || Math.abs(p - activePage) <= 2) {
+        html += mk(p, p, false, p === activePage);
+      } else if (Math.abs(p - activePage) === 3) {
+        html += `<li class="page-item disabled"><span class="page-link">…</span></li>`;
+      }
+    }
+
+    html += mk("»", activePage + 1, activePage === totalPages, false);
+    el.innerHTML = html;
+  }
+
+  /* =========================================================
+     Create / Edit
+     ========================================================= */
+  function openCreate() {
+    document.getElementById("modalTitle").textContent = "New Sheet";
+    document.getElementById("sheetId").value = "";
+    document.getElementById("sheetTitle").value = "";
+    document.getElementById("sheetCategory").value = "";
+    document.getElementById("sheetContent").value = "";
+    document.getElementById("sheetFile").value = "";
+    document.getElementById("sheetGoogleLink").value = "";
+    document.getElementById("sheetPublic").checked = true;
+    document.getElementById("currentFile").innerHTML = "";
+    modal.show();
+  }
+
+  function openEdit(id) {
+    const s = cache[id];
+    if (!s) return;
+    document.getElementById("modalTitle").textContent = "Edit Sheet";
+    document.getElementById("sheetId").value = s.id;
+    document.getElementById("sheetTitle").value = s.title || "";
+    document.getElementById("sheetCategory").value = s.category || "";
+    document.getElementById("sheetContent").value = s.content || "";
+    document.getElementById("sheetFile").value = "";
+    document.getElementById("sheetGoogleLink").value = s.google_link || "";
+    document.getElementById("sheetPublic").checked = !!s.is_public;
+
+    document.getElementById("currentFile").innerHTML = s.file_url
+      ? `Current: <a href="${esc(s.file_url)}" target="_blank" rel="noopener">view</a>`
+      : "";
+    modal.show();
+  }
+
+  /* =========================================================
+     Save
+     ========================================================= */
+  async function saveSheet() {
+    const id         = document.getElementById("sheetId").value;
+    const title      = document.getElementById("sheetTitle").value.trim();
+    const category   = document.getElementById("sheetCategory").value;
+    const content    = document.getElementById("sheetContent").value;
+    const googleLink = document.getElementById("sheetGoogleLink").value.trim();
+    const isPublic   = document.getElementById("sheetPublic").checked;
+    const fileInput  = document.getElementById("sheetFile");
+
+    if (!title) { alert("Title is required!"); return; }
+    if (!id && !fileInput.files.length && !googleLink) {
+      alert("File या Google link में से एक ज़रूर दें।");
+      return;
+    }
+
+    const fd = new FormData();
+    fd.append("title", title);
+    fd.append("category", category || "");
+    fd.append("content", content);
+    fd.append("google_link", googleLink);
+    fd.append("is_public", isPublic);
+    if (fileInput.files.length) fd.append("file", fileInput.files[0]);
+
+    const url    = id ? `${API}/sheets/${id}/` : `${API}/sheets/`;
+    const method = id ? "PATCH" : "POST";
+
+    try {
+      const res = await fetch(url, {
+        method,
+        headers: { "X-CSRFToken": getCookie("csrftoken") },
+        body: fd,
+      });
+
+      if (res.ok) {
+        modal.hide();
+        loadSheets(currentPage);
+      } else {
+        const err = await res.json().catch(() => ({}));
+        alert("Error saving:\n" + JSON.stringify(err, null, 2));
+      }
+    } catch (e) {
+      console.error(e);
+      alert("Something went wrong!");
+    }
+  }
+
+  /* =========================================================
+     Delete
+     ========================================================= */
+  async function deleteSheet(id) {
+    if (!confirm("Are you sure you want to delete this note?")) return;
+
+    try {
+      const res = await fetch(`${API}/sheets/${id}/`, {
+        method: "DELETE",
+        headers: { "X-CSRFToken": getCookie("csrftoken") },
+      });
+
+      if (res.status === 204) {
+        loadSheets(currentPage);
+      } else {
+        alert("Delete failed (permission?).");
+      }
+    } catch (e) {
+      console.error(e);
+      alert("Something went wrong!");
+    }
+  }
+  </script>
 
 </body>
 </html>

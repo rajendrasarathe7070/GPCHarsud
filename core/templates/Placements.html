@@ -419,7 +419,7 @@
 
  
 
-<style>
+<style> 
  
 
    .hg-section{
@@ -971,10 +971,12 @@
      ============================================================ -->
 <section class="hg-section">
 
-  <div class="hg-head">
-     
-    <h2>Training &amp; Placement Journey</h2>
-    <p>छह सोपानों में छात्रों को industry-ready बनाने की पूरी यात्रा — हर कदम ऊँचाई की ओर।</p>
+  
+
+  <div class="text-center mb-4 mt-5 hg-head">
+    <h2 class="fw-bold" style="color: #000000;">Training &amp; Placement Journey</h2>
+    <!-- <p class="text-muted">किसी भी तस्वीर पर क्लिक करके उसकी और भी फोटोज़ देखें</p> -->
+    <div style="width: 80px; height: 4px; background-color: #FFD200; margin: 0 auto; border-radius: 2px;"></div>
   </div>
 
   <!-- ---------- GRAPH ---------- -->
@@ -1409,10 +1411,11 @@
      ============================================================ -->
 <section class="rc-section">
 
-  <div class="rc-head">
-     
-    <h2>Top  Recruiters  Companies</h2>
-    <p>Industry leaders who consistently hire from our campus — year after year.</p>
+  
+   <div class="text-center mb-4 my-5 rc-head">
+    <h2 class="fw-bold" style="color: #000000;">Top  Recruiters  Companies</h2>
+    <!-- <p class="text-muted">किसी भी तस्वीर पर क्लिक करके उसकी और भी फोटोज़ देखें</p> -->
+    <div style="width: 80px; height: 4px; background-color: #FFD200; margin: 0 auto; border-radius: 2px;"></div>
   </div>
 
   <div class="rc-grid">
@@ -1504,731 +1507,770 @@
             }
           </style>
 
-
-<!-- ============================================================
-     7. PLACEMENTS  (matches navbar > Placements)
-============================================================ -->
 <section id="placements" class="section-band section-band-alt">
   <style>
     /* ================================================================
-       PLACEMENTS — traditional stat boxes + chart cards
-       ================================================================ */
-    .placement-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-      margin-bottom: 2rem;
+       HEADING
+    ================================================================ */
+    .plc-head { text-align: center; margin: 2rem 0 1.25rem; }
+    .plc-head .plc-eyebrow {
+      display: inline-block; font-size: .72rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase; color: var(--maroon, #8B0000);
+      background: rgba(139, 0, 0, .08); padding: .35rem .9rem;
+      border-radius: 50px; margin-bottom: .75rem;
+    }
+    .plc-head h2 {
+      font-family: 'Times New Roman', serif; font-weight: 700;
+      color: var(--navy, #003366); margin: 0 0 .4rem; letter-spacing: .3px;
+    }
+    .plc-head p {
+      color: var(--muted, #6c757d); font-size: .92rem;
+      max-width: 580px; margin: 0 auto;
     }
 
-    .placement-strip .stat {
-      background: #fff;
-      padding: 1.2rem 1rem;
-      text-align: center;
+    /* ================================================================
+       HERO STATS (summary)
+    ================================================================ */
+    .plc-hero-stats {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: .75rem 1.5rem; margin: 1rem auto 1.75rem;
+      padding: .85rem 1.25rem;
+      background: #fff; border: 1px solid var(--border, #e5e5e5);
+      border-radius: 50px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .04);
+      max-width: fit-content;
     }
-
-    .placement-strip .stat b {
-      display: block;
-      font-size: 1.9rem;
-      color: var(--maroon);
+    .plc-hero-stats span {
+      font-size: .82rem; color: #6c757d;
+      display: inline-flex; align-items: baseline; gap: .35rem;
+      font-weight: 500;
+    }
+    .plc-hero-stats b {
       font-family: 'Times New Roman', serif;
+      font-size: 1.05rem; color: var(--maroon, #8B0000);
+      font-weight: 700;
+    }
+    .plc-hero-stats span:not(:last-child)::after {
+      content: ""; display: inline-block;
+      width: 1px; height: 14px; background: var(--border, #e5e5e5);
+      margin-left: 1rem; vertical-align: middle;
+    }
+    @media (max-width: 640px) {
+      .plc-hero-stats { border-radius: 12px; }
+      .plc-hero-stats span:not(:last-child)::after { display: none; }
     }
 
-    .placement-strip .stat span {
-      font-size: .8rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: .5px;
+    /* ================================================================
+       TABS
+    ================================================================ */
+    .plc-tabs {
+      display: flex; gap: .35rem; list-style: none;
+      padding: 0; margin: 0 0 1.5rem;
+      border-bottom: 2px solid var(--border, #e5e5e5);
+      flex-wrap: wrap;
+    }
+    .plc-tab {
+      padding: .7rem 1.35rem;
+      border: none; background: transparent;
+      border-bottom: 2px solid transparent; margin-bottom: -2px;
+      font-family: inherit; font-weight: 600; font-size: .88rem;
+      color: #6c757d; cursor: pointer;
+      transition: color .18s ease, border-color .18s ease;
+      display: inline-flex; align-items: center; gap: .4rem;
+      letter-spacing: .2px;
+    }
+    .plc-tab:hover { color: var(--navy, #003366); }
+    .plc-tab.active {
+      color: var(--maroon, #8B0000);
+      border-bottom-color: var(--maroon, #8B0000);
+    }
+    .plc-tab:focus-visible { outline: 2px solid var(--navy, #003366); outline-offset: 2px; }
+
+    .plc-panel { display: none; }
+    .plc-panel.active { display: block; animation: plcFadeIn .2s ease; }
+    @keyframes plcFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ================================================================
+       MAIN LAYOUT (buttons left / chart right)
+    ================================================================ */
+    .placement-main {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      align-items: start;
+    }
+    @media (max-width: 991.98px) { .placement-main { grid-template-columns: 1fr; } }
+
+    /* ================================================================
+       BUTTONS
+    ================================================================ */
+    .placement-buttons { display: flex; flex-direction: column; gap: .75rem; }
+    @media (max-width: 991.98px) {
+      .placement-buttons { display: grid; grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) { .placement-buttons { grid-template-columns: 1fr; } }
+
+    .placement-btn {
+      position: relative; display: flex; align-items: center; gap: .85rem;
+      width: 100%; padding: 1rem 1.1rem;
+      background: #fff; border: 1px solid var(--border, #e5e5e5);
+      border-radius: 10px; text-align: left; cursor: pointer;
+      font-family: inherit;
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+      overflow: hidden; outline: none;
+    }
+    .placement-btn::before {
+      content: ""; position: absolute;
+      top: 0; left: 0; bottom: 0; width: 4px;
+      background: transparent; transition: background .25s ease;
+    }
+    .placement-btn:hover {
+      border-color: rgba(0, 51, 102, .3);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, .07);
+      transform: translateX(3px);
+    }
+    .placement-btn:focus-visible {
+      border-color: var(--navy, #003366);
+      box-shadow: 0 0 0 3px rgba(0, 51, 102, .15);
+    }
+    .placement-btn.active {
+      border-color: var(--navy, #003366);
+      background: rgba(0, 51, 102, .03);
+      box-shadow: 0 6px 20px rgba(0, 51, 102, .09);
+    }
+    .placement-btn.active::before { background: var(--maroon, #8B0000); }
+
+    .placement-btn-icon {
+      display: flex; align-items: center; justify-content: center;
+      width: 44px; height: 44px; border-radius: 10px;
+      background: rgba(0, 51, 102, .08); color: var(--navy, #003366);
+      font-size: 1.15rem; flex-shrink: 0;
+      transition: background .25s ease, color .25s ease;
+    }
+    .placement-btn.active .placement-btn-icon {
+      background: var(--navy, #003366); color: #fff;
     }
 
-    @media (max-width: 576px) {
-      .placement-strip {
-        grid-template-columns: repeat(2, 1fr);
-      }
+    .placement-btn-text { display: flex; flex-direction: column; min-width: 0; }
+    .placement-btn-value {
+      font-family: 'Times New Roman', serif; font-size: 1.3rem;
+      font-weight: 700; color: var(--maroon, #8B0000); line-height: 1.1;
     }
+    .placement-btn-label {
+      font-size: .74rem; color: #6c757d; text-transform: uppercase;
+      letter-spacing: .6px; font-weight: 600; margin-top: .18rem;
+    }
+
+    /* ================================================================
+       CHART CARD
+    ================================================================ */
+    .placement-chart-area { min-width: 0; }
 
     .chart-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 1.15rem;
-      margin-bottom: 1.5rem;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      position: relative; background: #fff;
+      border: 1px solid var(--border, #e5e5e5); border-radius: 12px;
+      padding: 1.1rem 1.1rem .9rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .04);
+      will-change: transform, opacity;
     }
-
     .chart-title {
-      font-size: .95rem;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: .75rem;
-      text-align: center;
-      padding-bottom: .5rem;
-      border-bottom: 1px solid var(--border);
-      font-family: 'Times New Roman', serif;
-      letter-spacing: .3px;
+      display: flex; align-items: center; gap: .55rem;
+      font-size: .95rem; font-weight: 700; color: var(--navy, #003366);
+      margin-bottom: .7rem; padding-bottom: .6rem;
+      border-bottom: 1px solid var(--border, #e5e5e5);
+      font-family: 'Times New Roman', serif; letter-spacing: .3px;
+    }
+    .chart-title > i { color: var(--maroon, #8B0000); font-size: 1rem; }
+    .chart-title > span {
+      flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .chart-expand-btn {
+      border: 1px solid var(--border, #e5e5e5); background: #fff; color: #888;
+      width: 30px; height: 30px; border-radius: 6px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: .8rem; cursor: pointer; transition: all .2s ease; flex-shrink: 0;
+    }
+    .chart-expand-btn:hover {
+      color: var(--navy, #003366); border-color: var(--navy, #003366);
+      transform: scale(1.08);
     }
 
     .chart-wrapper {
-      position: relative;
-      height: 260px;
-      width: 100%;
+      position: relative; height: clamp(280px, 38vh, 380px); width: 100%;
     }
 
-    .recruiters-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .5rem;
-      margin-top: .5rem;
+    /* Swipe animations */
+    .chart-card.swipe-out-next { animation: swipeOutLeft  .22s ease forwards; }
+    .chart-card.swipe-in-next  { animation: swipeInRight  .30s ease; }
+    .chart-card.swipe-out-prev { animation: swipeOutRight .22s ease forwards; }
+    .chart-card.swipe-in-prev  { animation: swipeInLeft   .30s ease; }
+    @keyframes swipeOutLeft  { to   { transform: translateX(-40px); opacity: 0; } }
+    @keyframes swipeOutRight { to   { transform: translateX( 40px); opacity: 0; } }
+    @keyframes swipeInRight  { from { transform: translateX( 60px); opacity: 0; }
+                               to   { transform: translateX(0);     opacity: 1; } }
+    @keyframes swipeInLeft   { from { transform: translateX(-60px); opacity: 0; }
+                               to   { transform: translateX(0);     opacity: 1; } }
+
+    /* ================================================================
+       DATA TABLE
+    ================================================================ */
+    .plc-table-wrap {
+      background: #fff; border: 1px solid var(--border, #e5e5e5);
+      border-radius: 12px; overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .04);
+    }
+    .plc-table { margin: 0; }
+    .plc-table thead th {
+      background: rgba(0, 51, 102, .04);
+      color: var(--navy, #003366); font-weight: 700;
+      font-family: 'Times New Roman', serif; font-size: .85rem;
+      text-transform: uppercase; letter-spacing: .5px;
+      padding: .85rem 1rem; border-bottom: 2px solid var(--border, #e5e5e5);
+      white-space: nowrap;
+    }
+    .plc-table tbody td {
+      padding: .8rem 1rem; font-size: .88rem;
+      border-bottom: 1px solid var(--border, #e5e5e5);
+      vertical-align: middle;
+    }
+    .plc-table tbody tr:last-child td { border-bottom: none; }
+    .plc-table tbody tr:hover td { background: rgba(0, 51, 102, .02); }
+
+    /* ================================================================
+       CTA
+    ================================================================ */
+    .plc-cta { text-align: center; margin-top: 2rem; }
+    .plc-cta .btn {
+      border: 2px solid var(--navy, #003366); color: var(--navy, #003366);
+      font-weight: 600; padding: .7rem 1.75rem;
+      border-radius: 50px !important; transition: all .2s ease;
+    }
+    .plc-cta .btn:hover {
+      background: var(--navy, #003366); color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 51, 102, .25);
     }
 
-    .recruiters-strip span {
-      background: #fff;
-      border: 1px solid var(--border);
-      padding: .4rem .9rem;
-      border-radius: 3px;
-      font-size: .8rem;
-      font-weight: 600;
-      color: #444;
+    /* ================================================================
+       MODAL
+    ================================================================ */
+    .plc-modal { position: fixed; inset: 0; z-index: 2000;
+      display: none; align-items: center; justify-content: center; padding: 1rem; }
+    .plc-modal.plc-modal-open { display: flex; }
+    .plc-modal-backdrop {
+      position: absolute; inset: 0; background: rgba(0, 0, 0, .58);
+      backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+      animation: plcFade .18s ease;
     }
+    .plc-modal-dialog {
+      position: relative; background: #fff; border-radius: 12px;
+      width: min(1000px, 100%); max-height: 92vh;
+      display: flex; flex-direction: column;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+      animation: plcPop .2s ease; overflow: hidden;
+    }
+    @keyframes plcFade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes plcPop  { from { transform: scale(.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    .plc-modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 1.25rem; border-bottom: 1px solid var(--border, #e5e5e5);
+      flex-shrink: 0;
+    }
+    .plc-modal-title {
+      margin: 0; font-family: 'Times New Roman', serif;
+      font-size: 1.05rem; color: var(--navy, #003366);
+      font-weight: 700; letter-spacing: .3px;
+    }
+    .plc-modal-close {
+      border: none; background: transparent; font-size: 1.7rem; line-height: 1;
+      color: #888; cursor: pointer; padding: 0 .3rem;
+      transition: color .15s ease, transform .15s ease;
+    }
+    .plc-modal-close:hover { color: #000; transform: rotate(90deg); }
+
+    .plc-modal-body {
+      padding: 1.25rem; height: min(72vh, 580px);
+      position: relative; flex-shrink: 1; min-height: 0;
+    }
+    @media (max-width: 576px) {
+      .plc-modal-body { height: min(68vh, 440px); padding: .9rem; }
+      .plc-modal-title { font-size: .95rem; }
+    }
+    body.plc-modal-open-body { overflow: hidden; }
   </style>
 
   <div class="container">
-    <div class="section-center mt-4">
-      <div class="rc-head">
-     
-    <h2>Placement Analysis </h2>
-    
+
+    <!-- Heading -->
+   
+     <div class="text-center mb-4 my-5 plc-head">
+    <h2 class="fw-bold" style="color: #000000;">Placement Analysis</h2>
+    <!-- <p class="text-muted">किसी भी तस्वीर पर क्लिक करके उसकी और भी फोटोज़ देखें</p> -->
+    <div style="width: 80px; height: 4px; background-color: #FFD200; margin: 0 auto; border-radius: 2px;"></div>
   </div>
+
+    <!-- Hero summary -->
+    <div class="plc-hero-stats">
+      <span><b>72%</b> Placement Rate</span>
+      <span><b>{{ grand_companies_visited }}+</b> Recruiters</span>
+      <span><b>{{ grand_highest_package }}+ LPA</b> Highest</span>
+      <span><b>{{ grand_avg_package }}+ LPA</b> Average</span>
     </div>
 
-    <!-- Top Stat Boxes -->
-    <div class="placement-strip">
-        <div class="stat"><b>72%</b><span>Placement Rate</span></div>
-                        <div class="stat"><b>{{grand_companies_visited}}+</b><span>Recruiters</span></div>
-                        <div class="stat"><b>{{grand_highest_package}}+ LPA</b><span>Highest Package</span></div>
-                        <div class="stat"><b>{{grand_avg_package}}+ LPA</b><span>Average Package</span></div>
-     
+    <!-- TABS -->
+    <ul class="plc-tabs" role="tablist" aria-label="Placement views">
+      <li><button type="button" class="plc-tab active" role="tab"
+                  data-plc-tab="charts" aria-selected="true">
+        <i class="bi bi-bar-chart-line"></i> Charts
+      </button></li>
+      <li><button type="button" class="plc-tab" role="tab"
+                  data-plc-tab="data" aria-selected="false">
+        <i class="bi bi-table"></i> Data Table
+      </button></li>
+    </ul>
+
+    <!-- ============================================================
+         PANEL 1: CHARTS  (buttons left + swipe chart right)
+    ============================================================ -->
+    <div class="plc-panel active" data-plc-panel="charts">
+
+      <div class="placement-main">
+
+        <!-- LEFT: 5 metric buttons -->
+        <div class="placement-buttons" id="placementButtons" role="tablist">
+          <button type="button" class="placement-btn active" role="tab" aria-selected="true" data-metric="students">
+            <div class="placement-btn-icon"><i class="bi bi-people"></i></div>
+            <div class="placement-btn-text">
+              <span class="placement-btn-value" data-latest="students">—</span>
+              <span class="placement-btn-label">Students Placed</span>
+            </div>
+          </button>
+          <button type="button" class="placement-btn" role="tab" aria-selected="false" data-metric="offers">
+            <div class="placement-btn-icon"><i class="bi bi-briefcase"></i></div>
+            <div class="placement-btn-text">
+              <span class="placement-btn-value" data-latest="offers">24+</span>
+              <span class="placement-btn-label">Total Offers</span>
+            </div>
+          </button>
+          <button type="button" class="placement-btn" role="tab" aria-selected="false" data-metric="highest">
+            <div class="placement-btn-icon"><i class="bi bi-trophy"></i></div>
+            <div class="placement-btn-text">
+              <span class="placement-btn-value" data-latest="highest">—</span>
+              <span class="placement-btn-label">Highest Package</span>
+            </div>
+          </button>
+          <button type="button" class="placement-btn" role="tab" aria-selected="false" data-metric="avg">
+            <div class="placement-btn-icon"><i class="bi bi-graph-up"></i></div>
+            <div class="placement-btn-text">
+              <span class="placement-btn-value" data-latest="avg">—</span>
+              <span class="placement-btn-label">Average Package</span>
+            </div>
+          </button>
+          <button type="button" class="placement-btn" role="tab" aria-selected="false" data-metric="median">
+            <div class="placement-btn-icon"><i class="bi bi-bar-chart-line"></i></div>
+            <div class="placement-btn-text">
+              <span class="placement-btn-value" data-latest="median">—</span>
+              <span class="placement-btn-label">Median Package</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- RIGHT: chart -->
+        <div class="placement-chart-area">
+          <div class="chart-card" id="placementChartCard">
+            <div class="chart-title">
+              <i class="bi bi-people" id="placementChartIcon"></i>
+              <span id="placementChartTitle">Students Placed (Year-wise)</span>
+              <button type="button" class="chart-expand-btn" id="placementExpandBtn" title="Expand chart">
+                <i class="bi bi-arrows-fullscreen"></i>
+              </button>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="placementChartCanvas"></canvas>
+            </div>
+          </div>
+        </div>
+
+      </div>
     </div>
 
-    <!-- 4 Charts Grid -->
-    <div class="row">
-      <div class="col-md-6">
-        <div class="chart-card">
-          <div class="chart-title">Students Placed (Year-wise)</div>
-          <div class="chart-wrapper"><canvas id="studentsChart"></canvas></div>
-        </div>
-      </div>
-      <div class="col-md-6">
-        <div class="chart-card">
-          <div class="chart-title">Highest Package (LPA)</div>
-          <div class="chart-wrapper"><canvas id="highestChart"></canvas></div>
-        </div>
-      </div>
-      <div class="col-md-6">
-        <div class="chart-card">
-          <div class="chart-title">Average Package (LPA)</div>
-          <div class="chart-wrapper"><canvas id="avgChart"></canvas></div>
-        </div>
-      </div>
-      <div class="col-md-6">
-        <div class="chart-card">
-          <div class="chart-title">Median Package (LPA)</div>
-          <div class="chart-wrapper"><canvas id="medianChart"></canvas></div>
-        </div>
+    <!-- ============================================================
+         PANEL 2: DATA TABLE  (the Django loop — source of truth)
+    ============================================================ -->
+    <div class="plc-panel" data-plc-panel="data">
+      <div class="plc-table-wrap">
+        <table class="table table-hover align-middle plc-table">
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>Students Placed</th>
+              <th>Total Offers</th>
+              <th>Highest Package</th>
+              <th>Average Package</th>
+              <th>Median Package</th>
+            </tr>
+          </thead>
+          <tbody id="plcDataBody">
+            {% for batch in all_batches %}
+              <tr>
+                <td class="fw-bold text-secondary">{{ batch.year }}</td>
+                <td><span class="badge bg-success fs-6">{{ batch.total_students_placed }}</span></td>
+                <td>{{ batch.total_offers }}</td>
+                <td class="fw-bold text-success">₹{{ batch.max_highest_package }}</td>
+                <td>₹{{ batch.avg_package }}</td>
+                <td>₹{{ batch.median_package }}</td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="6" class="text-muted py-3 text-center">कोई समरी डेटा उपलब्ध नहीं है।</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
       </div>
     </div>
 
-    <!-- Top Recruiters -->
-    
-
-    <!-- Detailed Link -->
-    <div class="text-center mt-4">
-      <a href="{% url 'placements' %}#Statistics-tab-pane" class="btn btn-outline-primary rounded-0 px-4"
-        style="border-color:var(--navy);color:var(--navy);">
-        View Detailed Placement Statistics &rarr;
+    <!-- CTA -->
+    <div class="plc-cta">
+      <a href="{% url 'placements' %}#Statistics-tab-pane" class="btn">
+        View Detailed Placement Statistics <i class="bi bi-arrow-right ms-1"></i>
       </a>
     </div>
+
   </div>
 
-  <!-- नोट: यदि आपने chart.js अपने static फोल्डर में सेव की है, तो नीचे CDN की जगह {% static 'js/chart.umd.min.js' %} का उपयोग करें -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- ============================================================
+       MODAL
+  ============================================================ -->
+  <div id="plcChartModal" class="plc-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="plc-modal-backdrop" data-plc-close></div>
+    <div class="plc-modal-dialog" role="document">
+      <div class="plc-modal-header">
+        <h5 class="plc-modal-title" id="plcChartModalTitle">Chart</h5>
+        <button type="button" class="plc-modal-close" data-plc-close aria-label="Close">&times;</button>
+      </div>
+      <div class="plc-modal-body">
+        <canvas id="plcModalCanvas"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
 
   <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      // सुरक्षा जांच: यदि Chart.js लोड नहीं हुआ है तो एरर रोकें
+  document.addEventListener("DOMContentLoaded", function () {
+
+    function boot() {
       if (typeof Chart === 'undefined') {
-        console.error("Chart.js library load nahi hui hai. Kripya internet ya local file path check karein.");
+        console.error("Chart.js load nahi hui.");
         return;
       }
 
-      const years = [], studentsPlaced = [], highestPkg = [], avgPkg = [], medianPkg = [];
+      /* ============================================================
+         STEP 1 — Read data FROM the Django-rendered table rows
+      ============================================================ */
+      const tbody = document.getElementById('plcDataBody');
+      if (!tbody) return;
 
-      {% for batch in all_batches %}
-        years.push("{{ batch.year }}");
-        studentsPlaced.push(parseFloat("{{ batch.total_students_placed|default:0 }}"));
-        highestPkg.push(parseFloat("{{ batch.max_highest_package|default:0 }}"));
-        avgPkg.push(parseFloat("{{ batch.avg_package|default:0 }}"));
-        // अपने Django model के अनुसार 'median_package' का सही नाम यहाँ रखें
-        medianPkg.push(parseFloat("{{ batch.median_package|default:0 }}"));
-      {% endfor %}
-
-      if (years.length === 0) return;
-
-      const commonOptions = {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: { 
-          legend: { display: false },
-          tooltip: { mode: 'index', intersect: false }
-        },
-        scales: {
-          x: { grid: { display: false } },
-          y: { beginAtZero: true, grid: { color: '#f0f0f0' } }
-        }
+      const data = {
+        years: [], students: [], offers: [], highest: [], avg: [], median: []
       };
 
-      const chartInstances = [];
+      const cleanNum = function (text) {
+        const n = parseFloat(String(text).replace(/[^0-9.\-]/g, ''));
+        return isNaN(n) ? 0 : n;
+      };
 
-      // 1. Students Placed (Bar Chart)
-      const studentsCtx = document.getElementById('studentsChart');
-      if (studentsCtx) {
-        chartInstances.push(new Chart(studentsCtx, {
-          type: 'bar',
-          data: {
-            labels: years,
-            datasets: [{
-              label: 'Students Placed',
-              data: studentsPlaced,
-              backgroundColor: 'rgba(0, 51, 153, 0.75)',
-              borderColor: 'rgba(0, 51, 153, 1)',
-              borderWidth: 1,
-              borderRadius: 4
-            }]
+      Array.from(tbody.querySelectorAll('tr')).forEach(function (row) {
+        const cells = row.querySelectorAll('td');
+        if (cells.length !== 6) return;                    // skip empty-state row (colspan=1)
+        const year = (cells[0].textContent || '').trim();
+        if (!year) return;
+
+        data.years.push(year);
+        data.students.push(cleanNum(cells[1].textContent));
+        data.offers.push(cleanNum(cells[2].textContent));
+        data.highest.push(cleanNum(cells[3].textContent));
+        data.avg.push(cleanNum(cells[4].textContent));
+        data.median.push(cleanNum(cells[5].textContent));
+      });
+
+      if (data.years.length === 0) return;
+
+      /* ============================================================
+         STEP 2 — Populate button values from latest year
+      ============================================================ */
+      const latestIdx = data.years.length - 1;
+      const valueFormatters = {
+        students: function (v) { return v + '+'; },
+        offers:   function (v) { return v + '+'; },
+        highest:  function (v) { return '₹' + v + ' LPA'; },
+        avg:      function (v) { return '₹' + v + ' LPA'; },
+        median:   function (v) { return '₹' + v + ' LPA'; }
+      };
+
+      document.querySelectorAll('[data-latest]').forEach(function (el) {
+        const key = el.dataset.latest;
+        if (data[key] && data[key][latestIdx] !== undefined) {
+          el.textContent = valueFormatters[key]
+            ? valueFormatters[key](data[key][latestIdx])
+            : data[key][latestIdx];
+        }
+      });
+
+      /* ============================================================
+         STEP 3 — Chart metadata
+      ============================================================ */
+      const meta = {
+        students: { title: 'Students Placed (Year-wise)', icon: 'people',        type: 'bar',  label: 'Students Placed',       color: 'rgba(0, 51, 153' },
+        offers:   { title: 'Total Offers (Year-wise)',    icon: 'briefcase',     type: 'bar',  label: 'Total Offers',          color: 'rgba(139, 0, 0' },
+        highest:  { title: 'Highest Package (LPA)',        icon: 'trophy',        type: 'line', label: 'Highest (LPA)',         color: '#8B0000', bg: 'rgba(139, 0, 0, .12)' },
+        avg:      { title: 'Average Package (LPA)',        icon: 'graph-up',      type: 'line', label: 'Average (LPA)',         color: '#0d6efd', bg: 'rgba(13, 110, 253, .12)' },
+        median:   { title: 'Median Package (LPA)',         icon: 'bar-chart-line',type: 'line', label: 'Median (LPA)',          color: '#198754', bg: 'rgba(25, 135, 84, .12)' }
+      };
+
+      function makeOptions() {
+        return {
+          responsive: true, maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: 'rgba(0, 51, 102, .95)',
+              titleColor: '#fff', bodyColor: '#e9ecef',
+              padding: 10, cornerRadius: 6, displayColors: false
+            }
           },
-          options: commonOptions
-        }));
+          scales: {
+            x: { grid: { display: false }, ticks: { color: '#6c757d', font: { size: 11 } } },
+            y: { beginAtZero: true, grid: { color: '#f0f0f0' }, ticks: { color: '#6c757d', font: { size: 11 } } }
+          }
+        };
       }
 
-      // Line Chart Helper Function
-      function createLineChart(id, label, data, color, bg) {
-        const ctx = document.getElementById(id);
-        if (!ctx) return;
-        chartInstances.push(new Chart(ctx, {
+      function buildConfig(metric) {
+        const m = meta[metric];
+        if (!m) return null;
+        const opts = makeOptions();
+
+        if (m.type === 'bar') {
+          return {
+            type: 'bar',
+            data: {
+              labels: data.years,
+              datasets: [{
+                label: m.label, data: data[metric],
+                backgroundColor: function (ctx) {
+                  const chart = ctx.chart, area = chart.chartArea;
+                  if (!area) return m.color + ', .7)';
+                  const g = chart.ctx.createLinearGradient(0, area.top, 0, area.bottom);
+                  g.addColorStop(0, m.color + ', .9)');
+                  g.addColorStop(1, m.color + ', .35)');
+                  return g;
+                },
+                borderColor: m.color + ', 1)',
+                borderWidth: 1, borderRadius: 6, maxBarThickness: 46
+              }]
+            },
+            options: opts
+          };
+        }
+        // line
+        opts.plugins.tooltip.callbacks = {
+          label: function (c) { return ' ' + m.label + ': ' + c.parsed.y; }
+        };
+        return {
           type: 'line',
           data: {
-            labels: years,
+            labels: data.years,
             datasets: [{
-              label: label,
-              data: data,
-              borderColor: color,
-              backgroundColor: bg,
-              borderWidth: 2.5,
-              pointBackgroundColor: color,
-              pointRadius: 4,
-              fill: true,
-              tension: 0.3
+              label: m.label, data: data[metric],
+              borderColor: m.color, backgroundColor: m.bg, borderWidth: 2.5,
+              pointBackgroundColor: '#fff', pointBorderColor: m.color, pointBorderWidth: 2,
+              pointRadius: 4, pointHoverRadius: 6, fill: true, tension: 0.35
             }]
           },
-          options: commonOptions
-        }));
+          options: opts
+        };
       }
 
-      // 2. Highest Package
-      createLineChart('highestChart', 'Highest (LPA)', highestPkg, '#8B0000', 'rgba(139, 0, 0, 0.15)');
+      /* ============================================================
+         STEP 4 — DOM refs
+      ============================================================ */
+      const card    = document.getElementById('placementChartCard');
+      const canvas  = document.getElementById('placementChartCanvas');
+      const titleEl = document.getElementById('placementChartTitle');
+      const iconEl  = document.getElementById('placementChartIcon');
+      const buttons = Array.from(document.querySelectorAll('#placementButtons .placement-btn'));
 
-      // 3. Average Package (पूरा किया गया)
-      createLineChart('avgChart', 'Average (LPA)', avgPkg, '#0d6efd', 'rgba(13, 110, 253, 0.15)');
+      let currentKey  = 'students';
+      let currentChart = null;
+      let isAnimating = false;
+      let hoverTimer  = null;
 
-      // 4. Median Package (पूरा किया गया)
-      createLineChart('medianChart', 'Median (LPA)', medianPkg, '#198754', 'rgba(25, 135, 84, 0.15)');
+      function renderChart() {
+        if (currentChart) { currentChart.destroy(); currentChart = null; }
+        const cfg = buildConfig(currentKey);
+        if (cfg && canvas) currentChart = new Chart(canvas, cfg);
+      }
 
-      // Bootstrap Tab बदलने पर चार्ट को सही से रिसाइज़ करने के लिए
-      const tabTrigger = document.querySelector('[aria-controls="Statistics-tab-pane"], #Statistics-tab');
-      if (tabTrigger) {
-        tabTrigger.addEventListener('shown.bs.tab', () => {
-          chartInstances.forEach(c => c.resize());
+      /* ============================================================
+         STEP 5 — Swipe swap
+      ============================================================ */
+      function swapTo(newKey) {
+        if (isAnimating || newKey === currentKey || !meta[newKey]) return;
+        const keys = buttons.map(function (b) { return b.dataset.metric; });
+        const dir  = keys.indexOf(newKey) > keys.indexOf(currentKey) ? 'next' : 'prev';
+
+        isAnimating = true;
+        card.classList.add('swipe-out-' + dir);
+
+        setTimeout(function () {
+          currentKey = newKey;
+          titleEl.textContent = meta[newKey].title;
+          iconEl.className    = 'bi bi-' + meta[newKey].icon;
+
+          buttons.forEach(function (b) {
+            const active = b.dataset.metric === newKey;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+
+          renderChart();
+
+          card.classList.remove('swipe-out-' + dir);
+          card.classList.add('swipe-in-' + dir);
+
+          setTimeout(function () {
+            card.classList.remove('swipe-in-' + dir);
+            isAnimating = false;
+          }, 320);
+        }, 230);
+      }
+
+      /* ============================================================
+         STEP 6 — Hover + click bindings
+      ============================================================ */
+      buttons.forEach(function (btn) {
+        btn.addEventListener('mouseenter', function () {
+          if (isAnimating) return;
+          clearTimeout(hoverTimer);
+          hoverTimer = setTimeout(function () { swapTo(btn.dataset.metric); }, 140);
         });
+        btn.addEventListener('mouseleave', function () {
+          clearTimeout(hoverTimer);
+        });
+        btn.addEventListener('click', function () {
+          clearTimeout(hoverTimer);
+          swapTo(btn.dataset.metric);
+        });
+        btn.addEventListener('focus', function () {
+          clearTimeout(hoverTimer);
+        });
+      });
+
+      /* ============================================================
+         STEP 7 — Tabs (Charts | Data Table)
+      ============================================================ */
+      const tabButtons = document.querySelectorAll('[data-plc-tab]');
+      const tabPanels  = document.querySelectorAll('[data-plc-panel]');
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.dataset.plcTab;
+          tabButtons.forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          tabPanels.forEach(function (p) {
+            const show = p.dataset.plcPanel === target;
+            p.classList.toggle('active', show);
+          });
+          // Chart ko resize karo jab Charts tab wapas visible ho
+          if (target === 'charts' && currentChart) {
+            requestAnimationFrame(function () { currentChart.resize(); });
+          }
+        });
+      });
+
+      /* ============================================================
+         STEP 8 — Modal expand
+      ============================================================ */
+      const modal       = document.getElementById('plcChartModal');
+      const modalTitle  = document.getElementById('plcChartModalTitle');
+      const modalCanvas = document.getElementById('plcModalCanvas');
+      const expandBtn   = document.getElementById('placementExpandBtn');
+      let modalChart    = null;
+
+      function openModal() {
+        const cfg = buildConfig(currentKey);
+        if (!cfg) return;
+        modalTitle.textContent = meta[currentKey].title;
+        modal.classList.add('plc-modal-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('plc-modal-open-body');
+        if (modalChart) { modalChart.destroy(); modalChart = null; }
+        requestAnimationFrame(function () { modalChart = new Chart(modalCanvas, cfg); });
       }
-    });
+      function closeModal() {
+        modal.classList.remove('plc-modal-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('plc-modal-open-body');
+        if (modalChart) { modalChart.destroy(); modalChart = null; }
+      }
+      if (expandBtn) expandBtn.addEventListener('click', openModal);
+      modal.querySelectorAll('[data-plc-close]').forEach(function (el) {
+        el.addEventListener('click', closeModal);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('plc-modal-open')) closeModal();
+      });
+
+      /* ============================================================
+         STEP 9 — Initial render + resize
+      ============================================================ */
+      renderChart();
+
+      const resizeAll = function () {
+        if (currentChart) currentChart.resize();
+        if (modalChart)   modalChart.resize();
+      };
+      document.querySelectorAll(
+        '[aria-controls="Statistics-tab-pane"], #Statistics-tab, #Statistics-tab-pane'
+      ).forEach(function (t) { t.addEventListener('shown.bs.tab', resizeAll); });
+
+      const wrap = document.getElementById('placements');
+      if (wrap && 'ResizeObserver' in window) {
+        new ResizeObserver(function () {
+          if (wrap.offsetParent !== null) resizeAll();
+        }).observe(wrap);
+      }
+    }
+
+    if (typeof Chart === 'undefined') {
+      window.addEventListener('load', boot, { once: true });
+    } else {
+      boot();
+    }
+  });
   </script>
 </section>
 
 
 
  
-<div class="container">
-  <style>
-/* ============================================================
-   PLACEMENT DATA TABLE — PREMIUM CARD
-   ============================================================ */
-.data-card{
-  --dc-blue:#0D47A1;
-  --dc-blue-2:#2563eb;
-  --dc-gold:#FFD200;
-  --dc-ink:#0f172a;
-  --dc-muted:#64748b;
-  --dc-line:#eef2f7;
 
-  position:relative;
-  overflow:hidden;
-  background:#ffffff;
-  border:1px solid #e8edf5;
-  border-radius:22px;
-  box-shadow:
-      0 20px 44px -28px rgba(15,23,42,.24),
-      0 3px 8px rgba(15,23,42,.04);
-  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-}
-
-/* top gradient accent line */
-.data-card::before{
-  content:'';
-  position:absolute;
-  top:0;left:0;right:0;
-  height:4px;
-  background:linear-gradient(90deg,
-      var(--dc-blue) 0%,
-      var(--dc-blue-2) 55%,
-      var(--dc-gold) 100%);
-  z-index:2;
-}
-
-/* ============================================================
-   HEADER
-   ============================================================ */
-.data-card .year-header{
-  position:relative;
-  display:flex !important;
-  justify-content:space-between !important;
-  align-items:center !important;
-  gap:14px;
-  flex-wrap:wrap;
-  padding:20px 24px !important;
-  background:
-      radial-gradient(circle at 100% 0%,rgba(37,99,235,.08),transparent 55%),
-      linear-gradient(180deg,#ffffff 0%,#fafbfd 100%) !important;
-  border-bottom:1px solid var(--dc-line) !important;
-}
-
-.data-card .year-header > span:first-child{
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  font-size:1rem;
-  font-weight:800;
-  letter-spacing:-.01em;
-  color:var(--dc-ink);
-}
-.data-card .year-header > span:first-child i{
-  display:inline-grid;
-  place-items:center;
-  width:32px;
-  height:32px;
-  border-radius:10px;
-  background:linear-gradient(135deg,#2563eb,#1d4ed8);
-  color:#ffffff;
-  font-size:.9rem;
-  box-shadow:0 6px 14px -6px rgba(37,99,235,.55);
-}
-
-/* LIVE "NEW" BADGE */
-.data-card .year-header .badge{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  padding:6px 14px 6px 12px !important;
-  border-radius:999px !important;
-  font-size:.66rem !important;
-  font-weight:800 !important;
-  letter-spacing:.14em;
-  text-transform:uppercase;
-  background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%) !important;
-  color:#ffffff !important;
-  box-shadow:0 8px 18px -8px rgba(37,99,235,.65);
-  position:relative;
-  overflow:hidden;
-}
-.data-card .year-header .badge::before{
-  content:'';
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:#FFD200;
-  box-shadow:0 0 0 3px rgba(255,210,0,.35);
-  animation:dcPulse 2s ease-in-out infinite;
-}
-.data-card .year-header .badge::after{
-  content:'';
-  position:absolute;
-  top:0;
-  left:-100%;
-  width:100%;
-  height:100%;
-  background:linear-gradient(105deg,
-      transparent 0%,
-      rgba(255,255,255,.4) 50%,
-      transparent 100%);
-  animation:dcShine 3s ease-in-out infinite;
-}
-@keyframes dcPulse{
-  0%,100%{ box-shadow:0 0 0 3px rgba(255,210,0,.35); }
-  50%    { box-shadow:0 0 0 6px rgba(255,210,0,.1); }
-}
-@keyframes dcShine{
-  0%      { left:-100%; }
-  50%     { left:100%; }
-  100%    { left:100%; }
-}
-
-/* ============================================================
-   TABLE
-   ============================================================ */
-.data-card .table-responsive{
-  -webkit-overflow-scrolling:touch;
-}
-
-.data-card .table-custom{
-  border:none !important;
-  border-collapse:separate !important;
-  border-spacing:0 !important;
-  margin:0 !important;
-  width:100%;
-  min-width:820px;
-}
-
-.data-card .table-custom thead th{
-  position:relative;
-  padding:16px 18px !important;
-  font-size:.72rem !important;
-  font-weight:800 !important;
-  letter-spacing:.1em;
-  text-transform:uppercase;
-  text-align:center !important;
-  vertical-align:middle !important;
-  color:#ffffff !important;
-  border:none !important;
-  background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 55%,#2563eb 100%);
-  white-space:nowrap;
-  border-right:1px solid rgba(255,255,255,.08) !important;
-}
-.data-card .table-custom thead th:first-child{
-  border-top-left-radius:0;
-}
-.data-card .table-custom thead th:last-child{
-  border-right:none !important;
-}
-
-/* Column-specific header icon hint (optional — subtle) */
-.data-card .table-custom thead th::after{
-  content:'';
-  position:absolute;
-  bottom:0;left:50%;
-  transform:translateX(-50%);
-  width:0;
-  height:2px;
-  background:var(--dc-gold);
-  transition:width .4s ease;
-}
-.data-card .table-custom thead th:hover::after{ width:60%; }
-
-.data-card .table-custom tbody td{
-  padding:16px 18px !important;
-  font-size:.88rem;
-  text-align:center !important;
-  vertical-align:middle !important;
-  color:#334155;
-  border:none !important;
-  border-bottom:1px solid var(--dc-line) !important;
-  border-right:1px solid rgba(238,242,247,.7) !important;
-  transition:background .25s ease, color .25s ease;
-}
-.data-card .table-custom tbody td:last-child{
-  border-right:none !important;
-}
-
-/* Row striping */
-.data-card .table-custom tbody tr:nth-child(even) td{
-  background:#fbfcfe;
-}
-.data-card .table-custom tbody tr:last-child td{
-  border-bottom:none !important;
-}
-
-/* Hover row */
-.data-card .table-custom tbody tr{
-  position:relative;
-  transition:box-shadow .3s;
-}
-.data-card .table-custom tbody tr:hover td{
-  background:#f0f7ff !important;
-  color:#0f172a;
-}
-
-/* Year column — bold & tinted */
-.data-card .table-custom tbody td:first-child{
-  font-weight:800 !important;
-  color:#1d4ed8 !important;
-  font-size:.9rem !important;
-  letter-spacing:.01em;
-  background:rgba(239,246,255,.4);
-}
-.data-card .table-custom tbody tr:hover td:first-child{
-  background:linear-gradient(90deg,#eff6ff 0%,#dbeafe 100%) !important;
-}
-
-/* ============================================================
-   CELL STYLES — badges & packages
-   ============================================================ */
-
-/* Students placed badge */
-.data-card .table-custom .badge.bg-success{
-  display:inline-flex !important;
-  align-items:center;
-  gap:6px;
-  padding:7px 14px !important;
-  font-size:.78rem !important;
-  font-weight:800 !important;
-  letter-spacing:.02em;
-  border-radius:999px !important;
-  background:linear-gradient(135deg,#10b981 0%,#059669 100%) !important;
-  color:#ffffff !important;
-  box-shadow:0 6px 14px -6px rgba(16,185,129,.55);
-  transition:transform .25s, box-shadow .25s;
-}
-.data-card .table-custom .badge.bg-success::before{
-  content:'✓';
-  display:inline-grid;
-  place-items:center;
-  width:15px;
-  height:15px;
-  border-radius:50%;
-  background:rgba(255,255,255,.25);
-  font-size:.65rem;
-  font-weight:900;
-  line-height:1;
-}
-.data-card .table-custom tbody tr:hover .badge.bg-success{
-  transform:scale(1.04);
-  box-shadow:0 10px 20px -8px rgba(16,185,129,.7);
-}
-
-/* Offers column — plain but emphasized */
-.data-card .table-custom tbody td:nth-child(3){
-  font-weight:700;
-  color:#0f172a;
-  font-size:.95rem !important;
-}
-
-/* Highest package — star of the show */
-.data-card .table-custom tbody td.fw-bold.text-success{
-  color:#059669 !important;
-  font-size:.95rem !important;
-  position:relative;
-}
-.data-card .table-custom tbody td.fw-bold.text-success::before{
-  content:'★';
-  display:inline-block;
-  margin-right:5px;
-  font-size:.72rem;
-  color:#f59e0b;
-  vertical-align:middle;
-}
-
-/* Average + median packages — chip look */
-.data-card .table-custom tbody td:nth-child(5),
-.data-card .table-custom tbody td:nth-child(6){
-  font-weight:600;
-  color:#1d4ed8;
-  font-variant-numeric:tabular-nums;
-}
-
-/* Empty state */
-.data-card .table-custom tbody tr td[colspan]{
-  padding:36px 20px !important;
-  color:#94a3b8 !important;
-  font-style:italic;
-  font-size:.9rem;
-  background:#fbfcfe !important;
-  border-bottom:none !important;
-}
-
-/* ============================================================
-   RESPONSIVE — Mobile card view
-   ============================================================ */
-@media (max-width:820px){
-  .data-card .year-header{
-    padding:16px 18px !important;
-  }
-  .data-card .year-header > span:first-child{
-    font-size:.9rem;
-  }
-  .data-card .year-header > span:first-child i{
-    width:28px;
-    height:28px;
-    font-size:.8rem;
-  }
-
-  /* turn table rows into stacked cards */
-  .data-card .table-responsive{
-    overflow:visible;
-  }
-  .data-card .table-custom{
-    min-width:0;
-    display:block;
-  }
-  .data-card .table-custom thead{
-    display:none;
-  }
-  .data-card .table-custom tbody,
-  .data-card .table-custom tr,
-  .data-card .table-custom td{
-    display:block;
-    width:100%;
-  }
-
-  .data-card .table-custom tbody tr{
-    position:relative;
-    padding:18px 18px 16px;
-    margin:14px 14px;
-    background:#ffffff;
-    border:1px solid #e8edf5 !important;
-    border-radius:14px;
-    box-shadow:0 6px 18px -12px rgba(15,23,42,.25);
-    transition:border-color .3s, box-shadow .3s;
-  }
-  .data-card .table-custom tbody tr:hover{
-    border-color:rgba(37,99,235,.24) !important;
-    box-shadow:0 14px 26px -14px rgba(37,99,235,.3);
-  }
-
-  .data-card .table-custom tbody td{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:16px;
-    padding:9px 0 !important;
-    text-align:right !important;
-    border:none !important;
-    border-bottom:1px dashed #eef2f7 !important;
-    font-size:.85rem !important;
-    background:transparent !important;
-  }
-  .data-card .table-custom tbody td:last-child{
-    border-bottom:none !important;
-    padding-bottom:0 !important;
-  }
-
-  /* label on left via data-attr */
-  .data-card .table-custom tbody td::before{
-    content:attr(data-label);
-    flex:0 0 auto;
-    font-size:.7rem;
-    font-weight:800;
-    text-transform:uppercase;
-    letter-spacing:.08em;
-    color:#94a3b8;
-    text-align:left;
-  }
-
-  /* first cell (year) becomes a card title */
-  .data-card .table-custom tbody td:first-child{
-    justify-content:flex-start;
-    padding-bottom:12px !important;
-    margin-bottom:8px;
-    border-bottom:2px solid #eff6ff !important;
-    font-size:1rem !important;
-    background:transparent !important;
-  }
-  .data-card .table-custom tbody td:first-child::before{
-    display:none;
-  }
-
-  .data-card .table-custom .badge.bg-success{
-    padding:5px 12px !important;
-    font-size:.72rem !important;
-  }
-  .data-card .table-custom tbody td[colspan]{
-    text-align:center !important;
-    justify-content:center;
-  }
-  .data-card .table-custom tbody td[colspan]::before{
-    display:none;
-  }
-}
-
-@media (prefers-reduced-motion:reduce){
-  .data-card .year-header .badge::before,
-  .data-card .year-header .badge::after{ animation:none; }
-  .data-card .table-custom tbody tr,
-  .data-card .table-custom tbody td,
-  .data-card .badge.bg-success{ transition:none; }
-}
-</style>
-
-
-<!-- ============================================================
-     CARD MARKUP
-     ============================================================ -->
-      <div class="hg-head mt-5">
-     
-    <h2> Academic Placement Annual </h2>
-    
-  </div>
-
-<div class="card data-card overflow-hidden rounded-3">
-  <div class="card-header year-header py-3 px-4 d-flex justify-content-between align-items-center bg-light">
-    <span><i class="bi bi-calendar3 me-2"></i>Academic Year 2019-20</span>
-    <span class="badge bg-primary px-3">New</span>
-  </div>
-
-  <div class="card-body p-0">
-    <div class="table-responsive">
-      <table class="table table-striped table-hover table-custom m-0">
-        <thead>
-          <tr>
-            <th scope="col">Academic Year</th>
-            <th scope="col">Students Placed</th>
-            <th scope="col">Offers</th>
-            <th scope="col">Highest (LPA)</th>
-            <th scope="col">Average (LPA)</th>
-            <th scope="col">Median (LPA)</th>
-          </tr>
-        </thead>
-        <tbody class="table-group-divider">
-
-          {% for batch in all_batches %}
-          <tr>
-            <td class="fw-bold text-secondary" data-label="Academic Year">{{ batch.year }}</td>
-            <td data-label="Students Placed">
-              <span class="badge bg-success fs-6">{{ batch.total_students_placed }}</span>
-            </td>
-            <td data-label="Offers">{{ batch.total_offers }}</td>
-            <td class="fw-bold text-success" data-label="Highest (LPA)">₹{{ batch.max_highest_package }}</td>
-            <td data-label="Average (LPA)">₹{{ batch.avg_package }}</td>
-            <td data-label="Median (LPA)">₹{{ batch.median_package }}</td>
-          </tr>
-          {% empty %}
-          <tr>
-            <td colspan="6" class="text-muted py-3">कोई समरी डेटा उपलब्ध नहीं है।</td>
-          </tr>
-          {% endfor %}
-
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
 </div>
 
-        </div>
-        
+</div>
 
-        </div>
-      </div>
-      
+
+</div>
+</div>
 
 
 
@@ -2943,618 +2985,465 @@
       <!-- ============================================================
          SECTION B : COMPANY DETAIL TABS (only advantages)
          ============================================================ -->
-      <div class="d-flex align-items-center gap-3 mt-4 mb-4">
-        <h3 class="fw-bold mb-0 text-dark fs-5">Company Details &amp; Work Culture</h3>
-        <div class="flex-grow-1 border-top"></div>
+     <!-- ========= COMPANY DETAILS & WORK CULTURE (fully isolated) ========= -->
+<div class="d-flex align-items-center gap-3 mt-4 mb-4">
+  <h3 class="fw-bold mb-0 text-dark fs-5">Company Details &amp; Work Culture</h3>
+  <div class="flex-grow-1 border-top"></div>
+</div>
+
+<div id="rcct_9x7k2m" data-init="0">
+
+  <ul class="nav rc-company-tabs mb-4" id="rcct_9x7k2m_nav">
+    <li class="nav-item"><button type="button" class="nav-link active" data-rcct-t="rcct_9x7k2m_jd">John Deere</button></li>
+    <li class="nav-item"><button type="button" class="nav-link" data-rcct-t="rcct_9x7k2m_vacmet">Vacmet India</button></li>
+    <li class="nav-item"><button type="button" class="nav-link" data-rcct-t="rcct_9x7k2m_vecv">VE Commercial</button></li>
+    <li class="nav-item"><button type="button" class="nav-link" data-rcct-t="rcct_9x7k2m_eicher">Eicher Tractor</button></li>
+    <li class="nav-item"><button type="button" class="nav-link" data-rcct-t="rcct_9x7k2m_ceat">CEAT Tyre</button></li>
+    <li class="nav-item"><button type="button" class="nav-link" data-rcct-t="rcct_9x7k2m_krishna">Krishna Maruti</button></li>
+    <li class="nav-item"><button type="button" class="nav-link" data-rcct-t="rcct_9x7k2m_jayahind">Jaya Hind</button></li>
+    <li class="nav-item"><button type="button" class="nav-link" data-rcct-t="rcct_9x7k2m_force">Force Motors</button></li>
+  </ul>
+
+  <div id="rcct_9x7k2m_body">
+
+    <!-- JOHN DEERE -->
+    <div class="rcct_9x7k2m_pane" id="rcct_9x7k2m_jd">
+      <div class="rc-detail-card">
+        <div class="rc-detail-hero d-flex flex-wrap align-items-center gap-3">
+          <div class="rc-detail-logo"><img src="/static/images/jd1.jpg" alt="John Deere" loading="lazy" onerror="this.src='https://ui-avatars.com/api/?name=JD&background=0D47A1&color=fff&bold=true'"></div>
+          <div class="flex-grow-1">
+            <h4 class="fw-bold mb-1" style="color:#0D47A1;">John Deere India Pvt. Ltd.</h4>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <span class="rc-star-badge"><i class="bi bi-star-fill"></i> 4.2 / 5</span>
+              <span class="badge bg-light text-secondary border">Agriculture Machinery</span>
+              <a href="https://www.deere.co.in" target="_blank" rel="noopener" class="btn btn-sm btn-primary rounded-pill px-3">Visit Website <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="p-4">
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Location</div><div class="rc-fact-value">Dewas, MP</div></div></div>
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Established</div><div class="rc-fact-value">1837 (India: 1998)</div></div></div>
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Employees</div><div class="rc-fact-value">4,000+</div></div></div>
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Industry</div><div class="rc-fact-value">Tractors</div></div></div>
+          </div>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="rc-mini-heading">Work Culture</div>
+              <p class="text-secondary small mb-3">Special emphasis is placed on safety, quality and teamwork. Management is supportive and there are ample opportunities to learn and grow. The Dewas plant carries out CNC machining and tractor assembly. Under the "Samruddhi" program, the company works directly with farmers.</p>
+              <div class="rc-mini-heading">Facilities</div>
+              <div>
+                <span class="rc-facility-chip"><i class="bi bi-gear-wide-connected"></i> CNC Machining</span>
+                <span class="rc-facility-chip"><i class="bi bi-truck"></i> Tractor Assembly</span>
+                <span class="rc-facility-chip"><i class="bi bi-book"></i> Skill Training</span>
+                <span class="rc-facility-chip"><i class="bi bi-shield-check"></i> Safety First</span>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="rc-mini-heading">Advantages / Why Join</div>
+              <ul class="rc-adv-list mb-3">
+                <li>Supportive work culture and collaborative team</li>
+                <li>Excellent learning &amp; growth opportunities</li>
+                <li>Strong focus on innovation and quality</li>
+                <li>Global brand with job security</li>
+                <li>Employee safety prioritized at every level</li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </div>
+    </div>
 
-      <ul class="nav rc-company-tabs mb-4" id="companyDetailTabs" role="tablist">
-        <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#pane-jd" type="button"
-            role="tab">John Deere</button></li>
-        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#pane-vacmet" type="button"
-            role="tab">Vacmet India</button></li>
-        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#pane-vecv" type="button"
-            role="tab">VE Commercial</button></li>
-        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#pane-eicher" type="button"
-            role="tab">Eicher Tractor</button></li>
-        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#pane-ceat" type="button"
-            role="tab">CEAT Tyre</button></li>
-        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#pane-krishna" type="button"
-            role="tab">Krishna Maruti</button></li>
-        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#pane-jayahind" type="button"
-            role="tab">Jaya Hind</button></li>
-        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#pane-force" type="button"
-            role="tab">Force Motors</button></li>
-      </ul>
-
-      <div class="tab-content" id="companyDetailTabsContent">
-
-        <!-- ========= JOHN DEERE ========= -->
-        <div class="tab-pane fade show active" id="pane-jd" role="tabpanel">
-          <div class="rc-detail-card">
-            <div class="rc-detail-hero d-flex flex-wrap align-items-center gap-3">
-              <div class="rc-detail-logo"><img src="/static/images/jd1.jpg" alt="John Deere" loading="lazy"
-                  onerror="this.src='https://ui-avatars.com/api/?name=JD&background=0D47A1&color=fff&bold=true'"></div>
-              <div class="flex-grow-1">
-                <h4 class="fw-bold mb-1" style="color:#0D47A1;">John Deere India Pvt. Ltd.</h4>
-                <div class="d-flex flex-wrap align-items-center gap-2">
-                  <span class="rc-star-badge"><i class="bi bi-star-fill"></i> 4.2 / 5</span>
-                  <span class="badge bg-light text-secondary border">Agriculture Machinery</span>
-                  <a href="https://www.deere.co.in" target="_blank" rel="noopener"
-                    class="btn btn-sm btn-primary rounded-pill px-3">Visit Website <i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div>
-            <div class="p-4">
-              <div class="row g-3 mb-4">
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Location</div>
-                    <div class="rc-fact-value">Dewas, MP</div>
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Established</div>
-                    <div class="rc-fact-value">1837 (India: 1998)</div>
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Employees</div>
-                    <div class="rc-fact-value">4,000+</div>
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Industry</div>
-                    <div class="rc-fact-value">Tractors</div>
-                  </div>
-                </div>
-              </div>
-              <div class="row g-4">
-                <div class="col-md-6">
-                  <div class="rc-mini-heading">Work Culture</div>
-                  <p class="text-secondary small mb-3">Special emphasis is placed on safety, quality and teamwork.
-                    Management is supportive and there are ample opportunities to learn and grow. The Dewas plant carries
-                    out CNC machining and tractor assembly. Under the "Samruddhi" program, the company works directly with
-                    farmers.</p>
-                  <div class="rc-mini-heading">Facilities</div>
-                  <div>
-                    <span class="rc-facility-chip"><i class="bi bi-gear-wide-connected"></i> CNC Machining</span>
-                    <span class="rc-facility-chip"><i class="bi bi-truck"></i> Tractor Assembly</span>
-                    <span class="rc-facility-chip"><i class="bi bi-book"></i> Skill Training</span>
-                    <span class="rc-facility-chip"><i class="bi bi-shield-check"></i> Safety First</span>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="rc-mini-heading">Advantages / Why Join</div>
-                  <ul class="rc-adv-list mb-3">
-                    <li>Supportive work culture and collaborative team</li>
-                    <li>Excellent learning &amp; growth opportunities</li>
-                    <li>Strong focus on innovation and quality</li>
-                    <li>Global brand with job security</li>
-                    <li>Employee safety prioritized at every level</li>
-                  </ul>
-                </div>
-              </div>
+    <!-- VACMET INDIA -->
+    <div class="rcct_9x7k2m_pane" id="rcct_9x7k2m_vacmet" style="display:none">
+      <div class="rc-detail-card">
+        <div class="rc-detail-hero d-flex flex-wrap align-items-center gap-3">
+          <div class="rc-detail-logo"><img src="/static/images/vacmetindialtd_logo.jpg" alt="Vacmet India" loading="lazy" onerror="this.src='https://ui-avatars.com/api/?name=VM&background=0D47A1&color=fff&bold=true'"></div>
+          <div class="flex-grow-1">
+            <h4 class="fw-bold mb-1" style="color:#0D47A1;">Vacmet India Ltd.</h4>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <span class="rc-star-badge"><i class="bi bi-star-fill"></i> 3.7 / 5</span>
+              <span class="badge bg-light text-secondary border">Flexible Packaging</span>
+              <a href="https://vpipl.co.in" target="_blank" rel="noopener" class="btn btn-sm btn-primary rounded-pill px-3">Visit Website <i class="bi bi-arrow-right"></i></a>
             </div>
           </div>
         </div>
-
-        <!-- ========= VACMET INDIA ========= -->
-        <div class="tab-pane fade" id="pane-vacmet" role="tabpanel">
-          <div class="rc-detail-card">
-            <div class="rc-detail-hero d-flex flex-wrap align-items-center gap-3">
-              <div class="rc-detail-logo"><img src="/static/images/vacmetindialtd_logo.jpg" alt="Vacmet India"
-                  loading="lazy"
-                  onerror="this.src='https://ui-avatars.com/api/?name=VM&background=0D47A1&color=fff&bold=true'"></div>
-              <div class="flex-grow-1">
-                <h4 class="fw-bold mb-1" style="color:#0D47A1;">Vacmet India Ltd.</h4>
-                <div class="d-flex flex-wrap align-items-center gap-2">
-                  <span class="rc-star-badge"><i class="bi bi-star-fill"></i> 3.7 / 5</span>
-                  <span class="badge bg-light text-secondary border">Flexible Packaging</span>
-                  <a href="https://vpipl.co.in" target="_blank" rel="noopener"
-                    class="btn btn-sm btn-primary rounded-pill px-3">Visit Website <i class="bi bi-arrow-right"></i></a>
-                </div>
+        <div class="p-4">
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Location</div><div class="rc-fact-value">Pithampur, MP</div></div></div>
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Established</div><div class="rc-fact-value">1993</div></div></div>
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Employees</div><div class="rc-fact-value">2,000+</div></div></div>
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Industry</div><div class="rc-fact-value">Packaging Films</div></div></div>
+          </div>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="rc-mini-heading">Work Culture</div>
+              <p class="text-secondary small mb-3">The company calls itself a "people company" and emphasizes an open, barrier-free work culture. Employees receive equal opportunities, strong team spirit and the freedom to learn without fear of failure. It is one of India's largest flexible packaging film manufacturers.</p>
+              <div class="rc-mini-heading">Facilities</div>
+              <div>
+                <span class="rc-facility-chip"><i class="bi bi-house-door"></i> Furnished Hostel</span>
+                <span class="rc-facility-chip"><i class="bi bi-hospital"></i> Healthcare Center</span>
+                <span class="rc-facility-chip"><i class="bi bi-heart-pulse"></i> 24×7 Ambulance</span>
+                <span class="rc-facility-chip"><i class="bi bi-activity"></i> Gym</span>
+                <span class="rc-facility-chip"><i class="bi bi-controller"></i> Indoor/Outdoor Games</span>
               </div>
             </div>
-            <div class="p-4">
-              <div class="row g-3 mb-4">
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Location</div>
-                    <div class="rc-fact-value">Pithampur, MP</div>
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Established</div>
-                    <div class="rc-fact-value">1993</div>
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Employees</div>
-                    <div class="rc-fact-value">2,000+</div>
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Industry</div>
-                    <div class="rc-fact-value">Packaging Films</div>
-                  </div>
-                </div>
-              </div>
-              <div class="row g-4">
-                <div class="col-md-6">
-                  <div class="rc-mini-heading">Work Culture</div>
-                  <p class="text-secondary small mb-3">The company calls itself a "people company" and emphasizes an
-                    open, barrier-free work culture. Employees receive equal opportunities, strong team spirit and the
-                    freedom to learn without fear of failure. It is one of India's largest flexible packaging film
-                    manufacturers.</p>
-                  <div class="rc-mini-heading">Facilities</div>
-                  <div>
-                    <span class="rc-facility-chip"><i class="bi bi-house-door"></i> Furnished Hostel</span>
-                    <span class="rc-facility-chip"><i class="bi bi-hospital"></i> Healthcare Center</span>
-                    <span class="rc-facility-chip"><i class="bi bi-heart-pulse"></i> 24×7 Ambulance</span>
-                    <span class="rc-facility-chip"><i class="bi bi-activity"></i> Gym</span>
-                    <span class="rc-facility-chip"><i class="bi bi-controller"></i> Indoor/Outdoor Games</span>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="rc-mini-heading">Advantages / Why Join</div>
-                  <ul class="rc-adv-list mb-3">
-                    <li>Supportive colleagues and transparent management</li>
-                    <li>Good job security with salary on time</li>
-                    <li>Employee-focused HR policies</li>
-                    <li>Excellent on-campus housing &amp; healthcare</li>
-                    <li>Equal opportunity employer with open culture</li>
-                  </ul>
-                </div>
-              </div>
+            <div class="col-md-6">
+              <div class="rc-mini-heading">Advantages / Why Join</div>
+              <ul class="rc-adv-list mb-3">
+                <li>Supportive colleagues and transparent management</li>
+                <li>Good job security with salary on time</li>
+                <li>Employee-focused HR policies</li>
+                <li>Excellent on-campus housing &amp; healthcare</li>
+                <li>Equal opportunity employer with open culture</li>
+              </ul>
             </div>
           </div>
         </div>
-
-        <!-- ========= VE COMMERCIAL ========= -->
-        <div class="tab-pane fade" id="pane-vecv" role="tabpanel">
-          <div class="rc-detail-card">
-            <div class="rc-detail-hero d-flex flex-wrap align-items-center gap-3">
-              <div class="rc-detail-logo"><img src="/static/images/720x570_mobile-version-1593005415.png" alt="VECV"
-                  loading="lazy"
-                  onerror="this.src='https://ui-avatars.com/api/?name=VECV&background=0D47A1&color=fff&bold=true'"></div>
-              <div class="flex-grow-1">
-                <h4 class="fw-bold mb-1" style="color:#0D47A1;">VE Commercial Vehicles Ltd.</h4>
-                <div class="d-flex flex-wrap align-items-center gap-2">
-                  <span class="rc-star-badge"><i class="bi bi-star-fill"></i> 3.7 / 5</span>
-                  <span class="badge bg-light text-secondary border">Commercial Vehicles</span>
-                  <a href="https://www.vecv.in" target="_blank" rel="noopener"
-                    class="btn btn-sm btn-primary rounded-pill px-3">Visit Website <i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div>
-            <div class="p-4">
-              <div class="row g-3 mb-4">
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Location</div>
-                    <div class="rc-fact-value">Dewas, MP</div>
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Established</div>
-                    <div class="rc-fact-value">2008 (JV)</div>
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Employees</div>
-                    <div class="rc-fact-value">10,000+</div>
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Industry</div>
-                    <div class="rc-fact-value">Trucks &amp; Buses</div>
-                  </div>
-                </div>
-              </div>
-              <div class="row g-4">
-                <div class="col-md-6">
-                  <div class="rc-mini-heading">Work Culture</div>
-                  <p class="text-secondary small mb-3">A joint venture between Volvo Group and Eicher Motors. Employees
-                    describe it as a collaborative and supportive environment where there are opportunities to work on
-                    challenging projects. The Dewas plant produces gears and line machines.</p>
-                  <div class="rc-mini-heading">Facilities</div>
-                  <div>
-                    <span class="rc-facility-chip"><i class="bi bi-gear"></i> Gear Manufacturing</span>
-                    <span class="rc-facility-chip"><i class="bi bi-truck"></i> Truck Assembly</span>
-                    <span class="rc-facility-chip"><i class="bi bi-p-square"></i> Parking</span>
-                    <span class="rc-facility-chip"><i class="bi bi-cup-hot"></i> Canteen</span>
-                    <span class="rc-facility-chip"><i class="bi bi-bus-front"></i> Transport</span>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="rc-mini-heading">Advantages / Why Join</div>
-                  <ul class="rc-adv-list mb-3">
-                    <li>Challenging projects with global exposure</li>
-                    <li>Collaborative and supportive environment</li>
-                    <li>Strong job security (JV of two majors)</li>
-                    <li>Great work-life balance score (4.0/5)</li>
-                    <li>Continuous learning &amp; development programs</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ========= EICHER TRACTOR ========= -->
-        <div class="tab-pane fade" id="pane-eicher" role="tabpanel">
-          <div class="rc-detail-card">
-            <div class="rc-detail-hero d-flex flex-wrap align-items-center gap-3">
-              <div class="rc-detail-logo"><img src="/static/images/EICHER.png" alt="Eicher Tractor" loading="lazy"
-                  onerror="this.src='https://ui-avatars.com/api/?name=ET&background=0D47A1&color=fff&bold=true'"></div>
-              <div class="flex-grow-1">
-                <h4 class="fw-bold mb-1" style="color:#0D47A1;">Eicher Tractors (TAFE Motors &amp; Tractors Ltd.)</h4>
-                <div class="d-flex flex-wrap align-items-center gap-2">
-                  <span class="rc-star-badge"><i class="bi bi-star-fill"></i> 3.9 / 5</span>
-                  <span class="badge bg-light text-secondary border">Tractors</span>
-                  <a href="https://eichertractors.in" target="_blank" rel="noopener"
-                    class="btn btn-sm btn-primary rounded-pill px-3">Visit Website <i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div>
-            <div class="p-4">
-              <div class="row g-3 mb-4">
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Location</div>
-                    <div class="rc-fact-value">Mandideep, Bhopal</div>
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Established</div>
-                    <div class="rc-fact-value">2005</div>
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Employees</div>
-                    <div class="rc-fact-value">4,899</div>
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Industry</div>
-                    <div class="rc-fact-value">Agriculture</div>
-                  </div>
-                </div>
-              </div>
-              <div class="row g-4">
-                <div class="col-md-6">
-                  <div class="rc-mini-heading">Work Culture</div>
-                  <p class="text-secondary small mb-3">Part of the TAFE Group. The Mandideep plant manufactures tractors
-                    through advanced technology and innovation. Working days run Monday to Saturday with flexible hours.</p>
-                  <div class="rc-mini-heading">Facilities</div>
-                  <div>
-                    <span class="rc-facility-chip"><i class="bi bi-basket"></i> Free Lunch</span>
-                    <span class="rc-facility-chip"><i class="bi bi-cup-hot"></i> Tea Time</span>
-                    <span class="rc-facility-chip"><i class="bi bi-tools"></i> Advanced Tech</span>
-                    <span class="rc-facility-chip"><i class="bi bi-clock"></i> Flexible Hours</span>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="rc-mini-heading">Advantages / Why Join</div>
-                  <ul class="rc-adv-list mb-3">
-                    <li>Very good work culture and positive environment</li>
-                    <li>Great learning opportunity for freshers</li>
-                    <li>Flexible working hours</li>
-                    <li>Free meals provided at workplace</li>
-                    <li>Part of a legacy brand (TAFE Group)</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ========= CEAT TYRE ========= -->
-        <div class="tab-pane fade" id="pane-ceat" role="tabpanel">
-          <div class="rc-detail-card">
-            <div class="rc-detail-hero d-flex flex-wrap align-items-center gap-3">
-              <div class="rc-detail-logo"><img src="/static/images/ceat.png" alt="CEAT Tyre" loading="lazy"
-                  onerror="this.src='https://ui-avatars.com/api/?name=CEAT&background=0D47A1&color=fff&bold=true'"></div>
-              <div class="flex-grow-1">
-                <h4 class="fw-bold mb-1" style="color:#0D47A1;">CEAT Specialty Tyres Ltd.</h4>
-                <div class="d-flex flex-wrap align-items-center gap-2">
-                  <span class="rc-star-badge"><i class="bi bi-star-fill"></i> 4.0 / 5</span>
-                  <span class="badge bg-light text-secondary border">Tyres</span>
-                  <a href="https://www.ceat.com" target="_blank" rel="noopener"
-                    class="btn btn-sm btn-primary rounded-pill px-3">Visit Website <i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div>
-            <div class="p-4">
-              <div class="row g-3 mb-4">
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Location</div>
-                    <div class="rc-fact-value">Halol, Gujarat</div>
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Established</div>
-                    <div class="rc-fact-value">1958</div>
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Employees</div>
-                    <div class="rc-fact-value">7,000+</div>
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Industry</div>
-                    <div class="rc-fact-value">Tyres &amp; Rubber</div>
-                  </div>
-                </div>
-              </div>
-              <div class="row g-4">
-                <div class="col-md-6">
-                  <div class="rc-mini-heading">Work Culture</div>
-                  <p class="text-secondary small mb-3">The company gives top priority to the health and safety of its
-                    employees. It works on the philosophy "People always come first" and promotes gender diversity and
-                    self-managed teams. It has received the 'Sword of Honour' from the British Safety Council (the only
-                    tyre plant in India to do so).</p>
-                  <div class="rc-mini-heading">Facilities</div>
-                  <div>
-                    <span class="rc-facility-chip"><i class="bi bi-building"></i> Passenger Car Tyres</span>
-                    <span class="rc-facility-chip"><i class="bi bi-truck"></i> Truck/Bus Tyres</span>
-                    <span class="rc-facility-chip"><i class="bi bi-cup-hot"></i> Cafeteria</span>
-                    <span class="rc-facility-chip"><i class="bi bi-controller"></i> Gaming Arcade</span>
-                    <span class="rc-facility-chip"><i class="bi bi-bus-front"></i> Transport</span>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="rc-mini-heading">Advantages / Why Join</div>
-                  <ul class="rc-adv-list mb-3">
-                    <li>Excellent work environment &amp; safety culture</li>
-                    <li>Salary and bonus paid on time</li>
-                    <li>Strong job security with global brand</li>
-                    <li>British Safety Council 'Sword of Honour' winner</li>
-                    <li>Promotes gender diversity &amp; self-managed teams</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ========= KRISHNA MARUTI ========= -->
-        <div class="tab-pane fade" id="pane-krishna" role="tabpanel">
-          <div class="rc-detail-card">
-            <div class="rc-detail-hero d-flex flex-wrap align-items-center gap-3">
-              <div class="rc-detail-logo"><img src="/static/images/Krishna-Maruti-Limited.png" alt="Krishna Maruti"
-                  loading="lazy"
-                  onerror="this.src='https://ui-avatars.com/api/?name=KM&background=0D47A1&color=fff&bold=true'"></div>
-              <div class="flex-grow-1">
-                <h4 class="fw-bold mb-1" style="color:#0D47A1;">Krishna Maruti Ltd.</h4>
-                <div class="d-flex flex-wrap align-items-center gap-2">
-                  <span class="rc-star-badge"><i class="bi bi-star-fill"></i> 3.8 / 5</span>
-                  <span class="badge bg-light text-secondary border">Auto Components</span>
-                  <a href="https://www.marutisuzuki.com" target="_blank" rel="noopener"
-                    class="btn btn-sm btn-primary rounded-pill px-3">Visit Website <i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div>
-            <div class="p-4">
-              <div class="row g-3 mb-4">
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Location</div>
-                    <div class="rc-fact-value">Haryana (Manesar)</div>
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Established</div>
-                    <div class="rc-fact-value">1994</div>
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Employees</div>
-                    <div class="rc-fact-value">2,185+</div>
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Industry</div>
-                    <div class="rc-fact-value">Seats &amp; Interiors</div>
-                  </div>
-                </div>
-              </div>
-              <div class="row g-4">
-                <div class="col-md-6">
-                  <div class="rc-mini-heading">Work Culture</div>
-                  <p class="text-secondary small mb-3">Employees appreciate the disciplined and open environment where
-                    every individual is respected. The company provides strong job security and stability. 76% of
-                    employees report a 6-day work week, with flexible time options available.</p>
-                  <div class="rc-mini-heading">Facilities</div>
-                  <div>
-                    <span class="rc-facility-chip"><i class="bi bi-basket"></i> Free Lunch</span>
-                    <span class="rc-facility-chip"><i class="bi bi-controller"></i> Gaming Arcade</span>
-                    <span class="rc-facility-chip"><i class="bi bi-clock"></i> Flexible Hours</span>
-                    <span class="rc-facility-chip"><i class="bi bi-tag"></i> Employee Discounts</span>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="rc-mini-heading">Advantages / Why Join</div>
-                  <ul class="rc-adv-list mb-3">
-                    <li>Good work environment with supportive teammates</li>
-                    <li>Transparent management &amp; open communication</li>
-                    <li>Freedom to innovate and try new ideas</li>
-                    <li>Stability and long-term job security</li>
-                    <li>Employee perks &amp; merchandise discounts</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ========= JAYA HIND ========= -->
-        <div class="tab-pane fade" id="pane-jayahind" role="tabpanel">
-          <div class="rc-detail-card">
-            <div class="rc-detail-hero d-flex flex-wrap align-items-center gap-3">
-              <div class="rc-detail-logo"><img src="/static/images/jay-hind-group.jpg" alt="Jaya Hind" loading="lazy"
-                  onerror="this.src='https://ui-avatars.com/api/?name=JH&background=0D47A1&color=fff&bold=true'"></div>
-              <div class="flex-grow-1">
-                <h4 class="fw-bold mb-1" style="color:#0D47A1;">Jaya Hind Industries Ltd.</h4>
-                <div class="d-flex flex-wrap align-items-center gap-2">
-                  <span class="rc-star-badge"><i class="bi bi-star-fill"></i> 3.44 / 5</span>
-                  <span class="badge bg-light text-secondary border">Auto Components</span>
-                  <a href="https://www.jayahind.com" target="_blank" rel="noopener"
-                    class="btn btn-sm btn-primary rounded-pill px-3">Visit Website <i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div>
-            <div class="p-4">
-              <div class="row g-3 mb-4">
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Location</div>
-                    <div class="rc-fact-value">Aurangabad, MH</div>
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Established</div>
-                    <div class="rc-fact-value">1947</div>
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Employees</div>
-                    <div class="rc-fact-value">2,800+</div>
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Industry</div>
-                    <div class="rc-fact-value">Aluminium Castings</div>
-                  </div>
-                </div>
-              </div>
-              <div class="row g-4">
-                <div class="col-md-6">
-                  <div class="rc-mini-heading">Work Culture</div>
-                  <p class="text-secondary small mb-3">A public auto components company known for its partnership with
-                    Tata Motors. Working days run Monday to Saturday with strict hours. Salary satisfaction (3.73/5) and
-                    work-life balance (3.68/5) are strong points.</p>
-                  <div class="rc-mini-heading">Facilities</div>
-                  <div>
-                    <span class="rc-facility-chip"><i class="bi bi-building"></i> Aluminium Casting</span>
-                    <span class="rc-facility-chip"><i class="bi bi-people"></i> Tata Motors Partner</span>
-                    <span class="rc-facility-chip"><i class="bi bi-cup-hot"></i> Canteen</span>
-                    <span class="rc-facility-chip"><i class="bi bi-bus-front"></i> Transport</span>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="rc-mini-heading">Advantages / Why Join</div>
-                  <ul class="rc-adv-list mb-3">
-                    <li>Competitive salary satisfaction (3.73/5)</li>
-                    <li>Good work-life balance (3.68/5)</li>
-                    <li>Stable public limited company since 1947</li>
-                    <li>Long-term partnership with Tata Motors</li>
-                    <li>Employee-friendly leave policies</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ========= FORCE MOTORS ========= -->
-        <div class="tab-pane fade" id="pane-force" role="tabpanel">
-          <div class="rc-detail-card">
-            <div class="rc-detail-hero d-flex flex-wrap align-items-center gap-3">
-              <div class="rc-detail-logo"><img src="/static/images/force.jpg" alt="Force Motors" loading="lazy"
-                  onerror="this.src='https://ui-avatars.com/api/?name=FM&background=0D47A1&color=fff&bold=true'"></div>
-              <div class="flex-grow-1">
-                <h4 class="fw-bold mb-1" style="color:#0D47A1;">Force Motors Ltd.</h4>
-                <div class="d-flex flex-wrap align-items-center gap-2">
-                  <span class="rc-star-badge"><i class="bi bi-star-fill"></i> 3.3 / 5</span>
-                  <span class="badge bg-light text-secondary border">Automobiles</span>
-                  <a href="https://www.forcemotors.com" target="_blank" rel="noopener"
-                    class="btn btn-sm btn-primary rounded-pill px-3">Visit Website <i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div>
-            <div class="p-4">
-              <div class="row g-3 mb-4">
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Location</div>
-                    <div class="rc-fact-value">Pithampur, MP</div>
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Established</div>
-                    <div class="rc-fact-value">1958</div>
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Employees</div>
-                    <div class="rc-fact-value">5,000+</div>
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <div class="rc-fact-box">
-                    <div class="rc-fact-label">Industry</div>
-                    <div class="rc-fact-value">CV / Utility Vehicles</div>
-                  </div>
-                </div>
-              </div>
-              <div class="row g-4">
-                <div class="col-md-6">
-                  <div class="rc-mini-heading">Work Culture</div>
-                  <p class="text-secondary small mb-3">A fully integrated 300+ acre mother plant in Pithampur (from
-                    stamping to final assembly). ISO 14001 and IATF 16949 certified, NABL-accredited facilities. The work
-                    culture is friendly yet professional.</p>
-                  <div class="rc-mini-heading">Facilities</div>
-                  <div>
-                    <span class="rc-facility-chip"><i class="bi bi-building"></i> 300+ Acre Plant</span>
-                    <span class="rc-facility-chip"><i class="bi bi-patch-check"></i> ISO 14001</span>
-                    <span class="rc-facility-chip"><i class="bi bi-patch-check"></i> IATF 16949</span>
-                    <span class="rc-facility-chip"><i class="bi bi-cup-hot"></i> Cafeteria</span>
-                    <span class="rc-facility-chip"><i class="bi bi-controller"></i> Gaming Arcade</span>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="rc-mini-heading">Advantages / Why Join</div>
-                  <ul class="rc-adv-list mb-3">
-                    <li>Friendly and professional work environment</li>
-                    <li>Supportive senior colleagues &amp; mentoring</li>
-                    <li>Company open to innovation &amp; new ideas</li>
-                    <li>Fully-integrated 300+ acre mother plant</li>
-                    <li>NABL accredited with ISO &amp; IATF certifications</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
       </div>
+    </div>
+
+    <!-- VE COMMERCIAL -->
+    <div class="rcct_9x7k2m_pane" id="rcct_9x7k2m_vecv" style="display:none">
+      <div class="rc-detail-card">
+        <div class="rc-detail-hero d-flex flex-wrap align-items-center gap-3">
+          <div class="rc-detail-logo"><img src="/static/images/720x570_mobile-version-1593005415.png" alt="VECV" loading="lazy" onerror="this.src='https://ui-avatars.com/api/?name=VECV&background=0D47A1&color=fff&bold=true'"></div>
+          <div class="flex-grow-1">
+            <h4 class="fw-bold mb-1" style="color:#0D47A1;">VE Commercial Vehicles Ltd.</h4>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <span class="rc-star-badge"><i class="bi bi-star-fill"></i> 3.7 / 5</span>
+              <span class="badge bg-light text-secondary border">Commercial Vehicles</span>
+              <a href="https://www.vecv.in" target="_blank" rel="noopener" class="btn btn-sm btn-primary rounded-pill px-3">Visit Website <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="p-4">
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Location</div><div class="rc-fact-value">Dewas, MP</div></div></div>
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Established</div><div class="rc-fact-value">2008 (JV)</div></div></div>
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Employees</div><div class="rc-fact-value">10,000+</div></div></div>
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Industry</div><div class="rc-fact-value">Trucks &amp; Buses</div></div></div>
+          </div>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="rc-mini-heading">Work Culture</div>
+              <p class="text-secondary small mb-3">A joint venture between Volvo Group and Eicher Motors. Employees describe it as a collaborative and supportive environment where there are opportunities to work on challenging projects. The Dewas plant produces gears and line machines.</p>
+              <div class="rc-mini-heading">Facilities</div>
+              <div>
+                <span class="rc-facility-chip"><i class="bi bi-gear"></i> Gear Manufacturing</span>
+                <span class="rc-facility-chip"><i class="bi bi-truck"></i> Truck Assembly</span>
+                <span class="rc-facility-chip"><i class="bi bi-p-square"></i> Parking</span>
+                <span class="rc-facility-chip"><i class="bi bi-cup-hot"></i> Canteen</span>
+                <span class="rc-facility-chip"><i class="bi bi-bus-front"></i> Transport</span>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="rc-mini-heading">Advantages / Why Join</div>
+              <ul class="rc-adv-list mb-3">
+                <li>Challenging projects with global exposure</li>
+                <li>Collaborative and supportive environment</li>
+                <li>Strong job security (JV of two majors)</li>
+                <li>Great work-life balance score (4.0/5)</li>
+                <li>Continuous learning &amp; development programs</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EICHER TRACTOR -->
+    <div class="rcct_9x7k2m_pane" id="rcct_9x7k2m_eicher" style="display:none">
+      <div class="rc-detail-card">
+        <div class="rc-detail-hero d-flex flex-wrap align-items-center gap-3">
+          <div class="rc-detail-logo"><img src="/static/images/EICHER.png" alt="Eicher Tractor" loading="lazy" onerror="this.src='https://ui-avatars.com/api/?name=ET&background=0D47A1&color=fff&bold=true'"></div>
+          <div class="flex-grow-1">
+            <h4 class="fw-bold mb-1" style="color:#0D47A1;">Eicher Tractors (TAFE Motors &amp; Tractors Ltd.)</h4>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <span class="rc-star-badge"><i class="bi bi-star-fill"></i> 3.9 / 5</span>
+              <span class="badge bg-light text-secondary border">Tractors</span>
+              <a href="https://eichertractors.in" target="_blank" rel="noopener" class="btn btn-sm btn-primary rounded-pill px-3">Visit Website <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="p-4">
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Location</div><div class="rc-fact-value">Mandideep, Bhopal</div></div></div>
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Established</div><div class="rc-fact-value">2005</div></div></div>
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Employees</div><div class="rc-fact-value">4,899</div></div></div>
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Industry</div><div class="rc-fact-value">Agriculture</div></div></div>
+          </div>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="rc-mini-heading">Work Culture</div>
+              <p class="text-secondary small mb-3">Part of the TAFE Group. The Mandideep plant manufactures tractors through advanced technology and innovation. Working days run Monday to Saturday with flexible hours.</p>
+              <div class="rc-mini-heading">Facilities</div>
+              <div>
+                <span class="rc-facility-chip"><i class="bi bi-basket"></i> Free Lunch</span>
+                <span class="rc-facility-chip"><i class="bi bi-cup-hot"></i> Tea Time</span>
+                <span class="rc-facility-chip"><i class="bi bi-tools"></i> Advanced Tech</span>
+                <span class="rc-facility-chip"><i class="bi bi-clock"></i> Flexible Hours</span>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="rc-mini-heading">Advantages / Why Join</div>
+              <ul class="rc-adv-list mb-3">
+                <li>Very good work culture and positive environment</li>
+                <li>Great learning opportunity for freshers</li>
+                <li>Flexible working hours</li>
+                <li>Free meals provided at workplace</li>
+                <li>Part of a legacy brand (TAFE Group)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CEAT TYRE -->
+    <div class="rcct_9x7k2m_pane" id="rcct_9x7k2m_ceat" style="display:none">
+      <div class="rc-detail-card">
+        <div class="rc-detail-hero d-flex flex-wrap align-items-center gap-3">
+          <div class="rc-detail-logo"><img src="/static/images/ceat.png" alt="CEAT Tyre" loading="lazy" onerror="this.src='https://ui-avatars.com/api/?name=CEAT&background=0D47A1&color=fff&bold=true'"></div>
+          <div class="flex-grow-1">
+            <h4 class="fw-bold mb-1" style="color:#0D47A1;">CEAT Specialty Tyres Ltd.</h4>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <span class="rc-star-badge"><i class="bi bi-star-fill"></i> 4.0 / 5</span>
+              <span class="badge bg-light text-secondary border">Tyres</span>
+              <a href="https://www.ceat.com" target="_blank" rel="noopener" class="btn btn-sm btn-primary rounded-pill px-3">Visit Website <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="p-4">
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Location</div><div class="rc-fact-value">Halol, Gujarat</div></div></div>
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Established</div><div class="rc-fact-value">1958</div></div></div>
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Employees</div><div class="rc-fact-value">7,000+</div></div></div>
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Industry</div><div class="rc-fact-value">Tyres &amp; Rubber</div></div></div>
+          </div>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="rc-mini-heading">Work Culture</div>
+              <p class="text-secondary small mb-3">The company gives top priority to the health and safety of its employees. It works on the philosophy "People always come first" and promotes gender diversity and self-managed teams. It has received the 'Sword of Honour' from the British Safety Council.</p>
+              <div class="rc-mini-heading">Facilities</div>
+              <div>
+                <span class="rc-facility-chip"><i class="bi bi-building"></i> Passenger Car Tyres</span>
+                <span class="rc-facility-chip"><i class="bi bi-truck"></i> Truck/Bus Tyres</span>
+                <span class="rc-facility-chip"><i class="bi bi-cup-hot"></i> Cafeteria</span>
+                <span class="rc-facility-chip"><i class="bi bi-controller"></i> Gaming Arcade</span>
+                <span class="rc-facility-chip"><i class="bi bi-bus-front"></i> Transport</span>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="rc-mini-heading">Advantages / Why Join</div>
+              <ul class="rc-adv-list mb-3">
+                <li>Excellent work environment &amp; safety culture</li>
+                <li>Salary and bonus paid on time</li>
+                <li>Strong job security with global brand</li>
+                <li>British Safety Council 'Sword of Honour' winner</li>
+                <li>Promotes gender diversity &amp; self-managed teams</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KRISHNA MARUTI -->
+    <div class="rcct_9x7k2m_pane" id="rcct_9x7k2m_krishna" style="display:none">
+      <div class="rc-detail-card">
+        <div class="rc-detail-hero d-flex flex-wrap align-items-center gap-3">
+          <div class="rc-detail-logo"><img src="/static/images/Krishna-Maruti-Limited.png" alt="Krishna Maruti" loading="lazy" onerror="this.src='https://ui-avatars.com/api/?name=KM&background=0D47A1&color=fff&bold=true'"></div>
+          <div class="flex-grow-1">
+            <h4 class="fw-bold mb-1" style="color:#0D47A1;">Krishna Maruti Ltd.</h4>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <span class="rc-star-badge"><i class="bi bi-star-fill"></i> 3.8 / 5</span>
+              <span class="badge bg-light text-secondary border">Auto Components</span>
+              <a href="https://www.marutisuzuki.com" target="_blank" rel="noopener" class="btn btn-sm btn-primary rounded-pill px-3">Visit Website <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="p-4">
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Location</div><div class="rc-fact-value">Haryana (Manesar)</div></div></div>
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Established</div><div class="rc-fact-value">1994</div></div></div>
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Employees</div><div class="rc-fact-value">2,185+</div></div></div>
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Industry</div><div class="rc-fact-value">Seats &amp; Interiors</div></div></div>
+          </div>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="rc-mini-heading">Work Culture</div>
+              <p class="text-secondary small mb-3">Employees appreciate the disciplined and open environment where every individual is respected. The company provides strong job security and stability. 76% of employees report a 6-day work week, with flexible time options available.</p>
+              <div class="rc-mini-heading">Facilities</div>
+              <div>
+                <span class="rc-facility-chip"><i class="bi bi-basket"></i> Free Lunch</span>
+                <span class="rc-facility-chip"><i class="bi bi-controller"></i> Gaming Arcade</span>
+                <span class="rc-facility-chip"><i class="bi bi-clock"></i> Flexible Hours</span>
+                <span class="rc-facility-chip"><i class="bi bi-tag"></i> Employee Discounts</span>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="rc-mini-heading">Advantages / Why Join</div>
+              <ul class="rc-adv-list mb-3">
+                <li>Good work environment with supportive teammates</li>
+                <li>Transparent management &amp; open communication</li>
+                <li>Freedom to innovate and try new ideas</li>
+                <li>Stability and long-term job security</li>
+                <li>Employee perks &amp; merchandise discounts</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JAYA HIND -->
+    <div class="rcct_9x7k2m_pane" id="rcct_9x7k2m_jayahind" style="display:none">
+      <div class="rc-detail-card">
+        <div class="rc-detail-hero d-flex flex-wrap align-items-center gap-3">
+          <div class="rc-detail-logo"><img src="/static/images/jay-hind-group.jpg" alt="Jaya Hind" loading="lazy" onerror="this.src='https://ui-avatars.com/api/?name=JH&background=0D47A1&color=fff&bold=true'"></div>
+          <div class="flex-grow-1">
+            <h4 class="fw-bold mb-1" style="color:#0D47A1;">Jaya Hind Industries Ltd.</h4>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <span class="rc-star-badge"><i class="bi bi-star-fill"></i> 3.44 / 5</span>
+              <span class="badge bg-light text-secondary border">Auto Components</span>
+              <a href="https://www.jayahind.com" target="_blank" rel="noopener" class="btn btn-sm btn-primary rounded-pill px-3">Visit Website <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="p-4">
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Location</div><div class="rc-fact-value">Aurangabad, MH</div></div></div>
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Established</div><div class="rc-fact-value">1947</div></div></div>
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Employees</div><div class="rc-fact-value">2,800+</div></div></div>
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Industry</div><div class="rc-fact-value">Aluminium Castings</div></div></div>
+          </div>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="rc-mini-heading">Work Culture</div>
+              <p class="text-secondary small mb-3">A public auto components company known for its partnership with Tata Motors. Working days run Monday to Saturday with strict hours. Salary satisfaction (3.73/5) and work-life balance (3.68/5) are strong points.</p>
+              <div class="rc-mini-heading">Facilities</div>
+              <div>
+                <span class="rc-facility-chip"><i class="bi bi-building"></i> Aluminium Casting</span>
+                <span class="rc-facility-chip"><i class="bi bi-people"></i> Tata Motors Partner</span>
+                <span class="rc-facility-chip"><i class="bi bi-cup-hot"></i> Canteen</span>
+                <span class="rc-facility-chip"><i class="bi bi-bus-front"></i> Transport</span>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="rc-mini-heading">Advantages / Why Join</div>
+              <ul class="rc-adv-list mb-3">
+                <li>Competitive salary satisfaction (3.73/5)</li>
+                <li>Good work-life balance (3.68/5)</li>
+                <li>Stable public limited company since 1947</li>
+                <li>Long-term partnership with Tata Motors</li>
+                <li>Employee-friendly leave policies</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORCE MOTORS -->
+    <div class="rcct_9x7k2m_pane" id="rcct_9x7k2m_force" style="display:none">
+      <div class="rc-detail-card">
+        <div class="rc-detail-hero d-flex flex-wrap align-items-center gap-3">
+          <div class="rc-detail-logo"><img src="/static/images/force.jpg" alt="Force Motors" loading="lazy" onerror="this.src='https://ui-avatars.com/api/?name=FM&background=0D47A1&color=fff&bold=true'"></div>
+          <div class="flex-grow-1">
+            <h4 class="fw-bold mb-1" style="color:#0D47A1;">Force Motors Ltd.</h4>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <span class="rc-star-badge"><i class="bi bi-star-fill"></i> 3.3 / 5</span>
+              <span class="badge bg-light text-secondary border">Automobiles</span>
+              <a href="https://www.forcemotors.com" target="_blank" rel="noopener" class="btn btn-sm btn-primary rounded-pill px-3">Visit Website <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="p-4">
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Location</div><div class="rc-fact-value">Pithampur, MP</div></div></div>
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Established</div><div class="rc-fact-value">1958</div></div></div>
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Employees</div><div class="rc-fact-value">5,000+</div></div></div>
+            <div class="col-6 col-md-3"><div class="rc-fact-box"><div class="rc-fact-label">Industry</div><div class="rc-fact-value">CV / Utility Vehicles</div></div></div>
+          </div>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="rc-mini-heading">Work Culture</div>
+              <p class="text-secondary small mb-3">A fully integrated 300+ acre mother plant in Pithampur (from stamping to final assembly). ISO 14001 and IATF 16949 certified, NABL-accredited facilities. The work culture is friendly yet professional.</p>
+              <div class="rc-mini-heading">Facilities</div>
+              <div>
+                <span class="rc-facility-chip"><i class="bi bi-building"></i> 300+ Acre Plant</span>
+                <span class="rc-facility-chip"><i class="bi bi-patch-check"></i> ISO 14001</span>
+                <span class="rc-facility-chip"><i class="bi bi-patch-check"></i> IATF 16949</span>
+                <span class="rc-facility-chip"><i class="bi bi-cup-hot"></i> Cafeteria</span>
+                <span class="rc-facility-chip"><i class="bi bi-controller"></i> Gaming Arcade</span>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="rc-mini-heading">Advantages / Why Join</div>
+              <ul class="rc-adv-list mb-3">
+                <li>Friendly and professional work environment</li>
+                <li>Supportive senior colleagues &amp; mentoring</li>
+                <li>Company open to innovation &amp; new ideas</li>
+                <li>Fully-integrated 300+ acre mother plant</li>
+                <li>NABL accredited with ISO &amp; IATF certifications</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /#rcct_9x7k2m_body -->
+</div><!-- /#rcct_9x7k2m -->
+
+<!-- ========= JS: inline, scoped, self-initializing ========= -->
+<script>
+(function () {
+  var TOKEN = 'rcct_9x7k2m';
+  var root  = document.getElementById(TOKEN);
+  if (!root) return;
+  if (root.getAttribute('data-init') === '1') return;   // double-init guard
+  root.setAttribute('data-init', '1');
+
+  var nav  = document.getElementById(TOKEN + '_nav');
+  var body = document.getElementById(TOKEN + '_body');
+  if (!nav || !body) return;
+
+  var buttons = nav.querySelectorAll('[data-rcct-t]');
+  var panes   = body.querySelectorAll('.' + TOKEN + '_pane');
+
+  function activate(paneId) {
+    for (var i = 0; i < panes.length; i++) {
+      panes[i].style.display = (panes[i].id === paneId) ? 'block' : 'none';
+    }
+    for (var j = 0; j < buttons.length; j++) {
+      var isActive = buttons[j].getAttribute('data-rcct-t') === paneId;
+      if (isActive) {
+        buttons[j].classList.add('active');
+        buttons[j].setAttribute('aria-selected', 'true');
+      } else {
+        buttons[j].classList.remove('active');
+        buttons[j].setAttribute('aria-selected', 'false');
+      }
+    }
+  }
+
+  for (var k = 0; k < buttons.length; k++) {
+    (function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        activate(btn.getAttribute('data-rcct-t'));
+      }, true);   // capture phase — koi aur handler pehle nahi chalega
+    })(buttons[k]);
+  }
+
+  // Ensure initial state is correct (first tab visible, rest hidden)
+  var first = buttons[0] && buttons[0].getAttribute('data-rcct-t');
+  if (first) activate(first);
+})();
+</script>
 
 
       <!-- ============================================================
